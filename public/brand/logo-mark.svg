@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="wxPrimary" x1="80" y1="80" x2="432" y2="432" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7B74F5"/>
-      <stop offset="50%" stop-color="#6A63E9"/>
-      <stop offset="100%" stop-color="#9560F0"/>
-    </linearGradient>
-    <linearGradient id="wxBladeLight" x1="110" y1="110" x2="402" y2="402" gradientUnits="userSpaceOnUse">
+    <linearGradient id="wxChromeM" x1="80" y1="80" x2="432" y2="432" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#CBD5E1"/>
+      <stop offset="60%" stop-color="#D4D4D8"/>
+      <stop offset="100%" stop-color="#71717A"/>
     </linearGradient>
   </defs>
-  <rect x="74" y="74" width="234" height="234" rx="44" fill="#6A63E9" fill-opacity="0.18" stroke="#6A63E9" stroke-width="16"/>
-  <rect x="204" y="204" width="234" height="234" rx="44" fill="#9560F0" fill-opacity="0.16" stroke="#9560F0" stroke-width="16"/>
-  <path d="M126 126L386 386" stroke="url(#wxBladeLight)" stroke-width="66" stroke-linecap="round"/>
-  <path d="M386 126L126 386" stroke="url(#wxPrimary)" stroke-width="66" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="26" fill="#F8FAFC"/>
+  <rect x="74" y="74" width="234" height="234" rx="44" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="15"/>
+  <rect x="204" y="204" width="234" height="234" rx="44" fill="#111114" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="15"/>
+  <path d="M126 126L386 386" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round"/>
+  <path d="M386 126L126 386" stroke="url(#wxChromeM)" stroke-width="64" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="25" fill="#060607" stroke="#FFFFFF" stroke-width="10"/>
 </svg>

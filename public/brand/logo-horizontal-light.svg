@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" fill="none">
   <defs>
-    <radialGradient id="hlBg" cx="26%" cy="18%" r="88%">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#060911"/>
+    <radialGradient id="hlBg" cx="28%" cy="20%" r="86%">
+      <stop offset="0%" stop-color="#1C1C22"/>
+      <stop offset="100%" stop-color="#050506"/>
     </radialGradient>
-    <linearGradient id="hlAccent" x1="28" y1="28" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7B74F5"/>
-      <stop offset="100%" stop-color="#9560F0"/>
+    <linearGradient id="hlChrome" x1="28" y1="28" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#8A8A93"/>
     </linearGradient>
   </defs>
   <g transform="translate(18, 18)">
     <rect width="144" height="144" rx="34" fill="url(#hlBg)"/>
-    <rect x="1.5" y="1.5" width="141" height="141" rx="32.5" stroke="#080C16" stroke-opacity="0.16" stroke-width="2"/>
-    <rect x="28" y="28" width="60" height="60" rx="11" fill="#6A63E9" fill-opacity="0.22" stroke="#6A63E9" stroke-opacity="0.65" stroke-width="3.5"/>
-    <rect x="56" y="56" width="60" height="60" rx="11" fill="#9560F0" fill-opacity="0.18" stroke="#9560F0" stroke-opacity="0.72" stroke-width="3.5"/>
-    <path d="M40 40L104 104" stroke="#F8FAFC" stroke-width="17" stroke-linecap="round"/>
-    <path d="M104 40L40 104" stroke="url(#hlAccent)" stroke-width="17" stroke-linecap="round"/>
-    <circle cx="72" cy="72" r="6.8" fill="#F8FAFC"/>
+    <rect x="1.5" y="1.5" width="141" height="141" rx="32.5" stroke="#08080A" stroke-opacity="0.18" stroke-width="2"/>
+    <rect x="28" y="28" width="60" height="60" rx="11" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3.5"/>
+    <rect x="56" y="56" width="60" height="60" rx="11" fill="#111114" fill-opacity="0.8" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5"/>
+    <path d="M40 40L104 104" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round"/>
+    <path d="M104 40L40 104" stroke="url(#hlChrome)" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="72" cy="72" r="6.8" fill="#060607" stroke="#FFFFFF" stroke-width="3"/>
   </g>
-  <text x="192" y="102" fill="#080C16" font-family="Inter, Segoe UI, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6">Workspace<tspan fill="#6A63E9">X</tspan></text>
-  <rect x="574" y="64" width="68" height="34" rx="10" fill="#6A63E9" fill-opacity="0.12" stroke="#6A63E9" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="608" y="87" text-anchor="middle" fill="#5B54D6" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600">2.0</text>
-  <text x="194" y="138" fill="#475569" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="500" letter-spacing="0.4">Your space. Your flow.</text>
+  <text x="192" y="102" fill="#09090B" font-family="IBM Plex Sans Arabic, Segoe UI, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6">Workspace<tspan fill="#52525B">X</tspan></text>
+  <rect x="574" y="64" width="68" height="34" rx="10" fill="#09090B" fill-opacity="0.06" stroke="#09090B" stroke-opacity="0.2" stroke-width="1.5"/>
+  <text x="608" y="87" text-anchor="middle" fill="#09090B" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600">2.0</text>
+  <text x="194" y="138" fill="#52525B" font-family="IBM Plex Sans Arabic, Segoe UI, sans-serif" font-size="18" font-weight="500" letter-spacing="0.4">Your space. Your flow.</text>
 </svg>

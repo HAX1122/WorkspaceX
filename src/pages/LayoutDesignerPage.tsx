@@ -246,8 +246,8 @@ export function LayoutDesignerPage() {
                       }}
                       className={`absolute rounded-xl border-2 p-3 flex flex-col justify-between cursor-move transition-shadow ${
                         isSel
-                          ? 'border-[#9560F0] bg-[#6A63E9]/25 shadow-lg z-20'
-                          : 'border-[#6A63E9]/50 bg-[#6A63E9]/12 z-10'
+                          ? 'border-white bg-white/15 shadow-lg z-20'
+                          : 'border-white/30 bg-white/8 z-10'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -281,7 +281,7 @@ export function LayoutDesignerPage() {
                     onChange={(e) =>
                       updateItemLayout(selectedItem.id, { relWidth: Number(e.target.value) / 100 })
                     }
-                    className="w-full accent-[#6A63E9]"
+                    className="w-full accent-white"
                   />
                 </div>
                 <div>
@@ -297,7 +297,7 @@ export function LayoutDesignerPage() {
                     onChange={(e) =>
                       updateItemLayout(selectedItem.id, { relHeight: Number(e.target.value) / 100 })
                     }
-                    className="w-full accent-[#6A63E9]"
+                    className="w-full accent-white"
                   />
                 </div>
                 <div>

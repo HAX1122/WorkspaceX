@@ -262,8 +262,8 @@ export function VoiceControlPage() {
                 style={{ height: `${Math.max(10, Math.round(val * 88))}%` }}
                 className={`w-2 rounded-full transition-all duration-75 ${
                   voiceStatus.listening
-                    ? 'bg-gradient-to-t from-[#6A63E9] to-[#9560F0]'
-                    : 'bg-[var(--border-default)]'
+                    ? 'bg-gradient-to-t from-white/50 to-white'
+                    : 'bg-[var(--border-strong)]'
                 }`}
               />
             ))}
@@ -274,7 +274,7 @@ export function VoiceControlPage() {
             <div className="h-2 rounded-full bg-[var(--bg-inset)] overflow-hidden">
               <div
                 style={{ width: `${Math.round(voiceLevel * 100)}%` }}
-                className="h-full bg-gradient-to-r from-[#6A63E9] via-[#9560F0] to-emerald-400 transition-all duration-75"
+                className="h-full bg-gradient-to-r from-[#A1A1AA] via-[#F5F5F3] to-[#3DD68C] transition-all duration-75"
               />
             </div>
             {(voiceMicError || voiceStatus.error) && (
@@ -431,7 +431,7 @@ export function VoiceControlPage() {
                   voice: { ...settings.voice, sensitivity: Number(e.target.value) / 100 },
                 })
               }
-              className="w-full accent-[#6A63E9]"
+              className="w-full accent-white"
             />
           </div>
 

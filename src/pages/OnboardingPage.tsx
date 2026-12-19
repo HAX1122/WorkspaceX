@@ -76,8 +76,9 @@ export function OnboardingPage() {
   return (
     <div className="h-screen w-screen wx-canvas-bg flex items-center justify-center p-6 overflow-y-auto">
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-2xl"
       >
         <Card className="p-8 relative overflow-hidden">
@@ -165,7 +166,9 @@ export function OnboardingPage() {
                     >
                       <div className="text-sm font-bold">{lang === 'ar' ? 'العربية (RTL)' : 'English (LTR)'}</div>
                       <div className="text-xs text-[var(--text-secondary)] mt-0.5">
-                        {lang === 'ar' ? 'خط Tajawal واتجاه من اليمين لليسار' : 'Inter font with left-to-right layout'}
+                        {lang === 'ar'
+                          ? 'خط IBM Plex Sans Arabic واتجاه RTL'
+                          : 'IBM Plex Sans Arabic with crisp LTR layout'}
                       </div>
                     </button>
                   ))}

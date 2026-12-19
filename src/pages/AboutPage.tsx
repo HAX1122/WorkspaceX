@@ -34,8 +34,8 @@ export function AboutPage() {
             <WorkspaceXMark size={72} />
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-3xl font-bold tracking-tight">
-                  Workspace<span className="text-[var(--accent)]">X</span>
+                <h1 className="text-3xl font-bold tracking-tight text-gradient-chrome" dir="ltr">
+                  Workspace<span className="text-[var(--text-muted)]">X</span>
                 </h1>
                 <Badge tone="primary" className="font-mono-tech">
                   Version {sysInfo?.version || '2.0.0'}

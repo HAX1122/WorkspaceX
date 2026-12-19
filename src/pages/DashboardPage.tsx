@@ -27,6 +27,7 @@ import { useApp } from '@/context/AppContext';
 import { WorkspaceIcon } from '@/lib/icons';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { Badge, Button, Card, Modal } from '@/components/ui';
+import { Reveal } from '@/components/MotionPrimitives';
 
 export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }) {
   const {
@@ -136,30 +137,24 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
     }
   };
 
-  const renderWorkspaceCard = (ws: Workspace) => {
+  const renderWorkspaceCard = (ws: Workspace, idx: number) => {
     const isLaunching = launchingWorkspaceId === ws.id;
     return (
-      <Card
-        key={ws.id}
-        interactive
-        className={
-          viewMode === 'list'
-            ? 'p-4 flex flex-wrap items-center justify-between gap-4'
-            : 'p-5 flex flex-col justify-between gap-4'
-        }
-      >
+      <Reveal key={ws.id} delay={Math.min(idx * 0.05, 0.25)} reducedMotion={settings.appearance.reducedMotion}>
+        <Card
+          interactive
+          tilt={!settings.appearance.reducedMotion && viewMode === 'grid'}
+          className={
+            viewMode === 'list'
+              ? 'p-4 flex flex-wrap items-center justify-between gap-4'
+              : 'p-5 flex flex-col justify-between gap-4 h-full'
+          }
+        >
         <div className={viewMode === 'list' ? 'flex items-center gap-4 min-w-0 flex-1' : 'space-y-3.5'}>
           {/* Header Row */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border"
-                style={{
-                  backgroundColor: `${ws.color}1C`,
-                  borderColor: `${ws.color}44`,
-                  color: ws.color,
-                }}
-              >
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border border-[var(--border-strong)] bg-[var(--bg-active)] text-[var(--text-primary)]">
                 <WorkspaceIcon name={ws.icon} className="w-5 h-5" />
               </div>
               <div className="min-w-0">
@@ -207,13 +202,13 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
                 {item.iconDataUrl ? (
                   <img src={item.iconDataUrl} alt={item.name} className="w-4 h-4 object-contain" />
                 ) : item.type === 'website' ? (
-                  <Globe className="w-3.5 h-3.5 text-sky-400" />
+                  <Globe className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                 ) : item.type === 'folder' ? (
-                  <FolderOpen className="w-3.5 h-3.5 text-amber-400" />
+                  <FolderOpen className="w-3.5 h-3.5 text-[#F0B24A]" />
                 ) : item.type === 'file' ? (
-                  <File className="w-3.5 h-3.5 text-emerald-400" />
+                  <File className="w-3.5 h-3.5 text-[#3DD68C]" />
                 ) : (
-                  <AppWindow className="w-3.5 h-3.5 text-[#A78BFA]" />
+                  <AppWindow className="w-3.5 h-3.5 text-[var(--text-primary)]" />
                 )}
               </span>
             ))}
@@ -231,8 +226,8 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-secondary)]">
             {ws.hotkey && <span className="wx-kbd">{ws.hotkey}</span>}
             {ws.voicePhrases[0] && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#6A63E9]/14 border border-[#6A63E9]/35 text-[var(--primary)] font-medium">
-                <Mic className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--bg-active)] border border-[var(--border-strong)] text-[var(--text-primary)] font-medium">
+                <Mic className="w-3 h-3 text-[#3DD68C]" />
                 {ws.voicePhrases[0].phrase}
               </span>
             )}
@@ -317,43 +312,49 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
           </Button>
         </div>
       </Card>
+      </Reveal>
     );
   };
 
   return (
     <div className="space-y-7">
       {/* Top Hero Greeting & Actions */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight heading-ar-safe">
-            {showAllOnly ? t.nav.workspaces : greeting}
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">{t.app.subtitle}</p>
-        </div>
+      <Reveal reducedMotion={settings.appearance.reducedMotion}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--text-muted)] mb-1">
+              01 · WORKSPACEX
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-gradient-chrome">
+              {showAllOnly ? t.nav.workspaces : greeting}
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)] mt-1">{t.app.subtitle}</p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" size="md" onClick={() => void handlePickImport()}>
-            <Upload className="w-4 h-4" />
-            {t.wsx.importWorkspace}
-          </Button>
-          <Button variant="secondary" size="md" onClick={() => setRoute('capture')}>
-            <Camera className="w-4 h-4 text-[var(--accent)]" />
-            {t.dashboard.captureSession}
-          </Button>
-          <Button size="md" onClick={() => openWorkspaceEditor(null)}>
-            <Plus className="w-4 h-4" />
-            {t.dashboard.newWorkspace}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" size="md" onClick={() => void handlePickImport()}>
+              <Upload className="w-4 h-4" />
+              {t.wsx.importWorkspace}
+            </Button>
+            <Button variant="secondary" size="md" onClick={() => setRoute('capture')}>
+              <Camera className="w-4 h-4" />
+              {t.dashboard.captureSession}
+            </Button>
+            <Button size="md" onClick={() => openWorkspaceEditor(null)}>
+              <Plus className="w-4 h-4" />
+              {t.dashboard.newWorkspace}
+            </Button>
+          </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Active Session Smart Close Banner */}
       {activeSession && (
-        <Card className="p-4 border-[#6A63E9]/45 flex flex-wrap items-center justify-between gap-4">
+        <Card className="p-4 border-[var(--border-strong)] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#3DD68C] animate-pulse" />
             <div>
-              <div className="text-xs font-semibold text-[#A78BFA]">{t.dashboard.activeSessionTitle}</div>
+              <div className="text-xs font-semibold text-[#3DD68C]">{t.dashboard.activeSessionTitle}</div>
               <div className="text-sm font-bold">
                 {activeSession.workspaceName} ·{' '}
                 <span className="font-normal text-[var(--text-secondary)]">
@@ -503,7 +504,7 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
       {/* Empty State */}
       {workspaces.length === 0 ? (
         <Card className="p-12 text-center space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#6A63E9]/15 border border-[#6A63E9]/35 flex items-center justify-center text-[var(--primary)]">
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--bg-active)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-primary)]">
             <Plus className="w-7 h-7" />
           </div>
           <h2 className="text-xl font-bold">{t.dashboard.emptyTitle}</h2>
@@ -538,7 +539,7 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
                   viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4' : 'space-y-3'
                 }
               >
-                {favorites.map(renderWorkspaceCard)}
+                {favorites.map((w, i) => renderWorkspaceCard(w, i))}
               </div>
             </section>
           )}
@@ -558,7 +559,7 @@ export function DashboardPage({ showAllOnly = false }: { showAllOnly?: boolean }
                   viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4' : 'space-y-3'
                 }
               >
-                {filtered.map(renderWorkspaceCard)}
+                {filtered.map((w, i) => renderWorkspaceCard(w, i))}
               </div>
             )}
           </section>

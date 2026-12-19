@@ -53,14 +53,7 @@ export function TemplatesPage() {
           <Card key={tpl.id} interactive className="p-5 flex flex-col justify-between gap-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span
-                  className="w-11 h-11 rounded-xl flex items-center justify-center border"
-                  style={{
-                    backgroundColor: `${tpl.color}1C`,
-                    borderColor: `${tpl.color}44`,
-                    color: tpl.color,
-                  }}
-                >
+                <span className="w-11 h-11 rounded-xl flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-active)] text-[var(--text-primary)]">
                   <WorkspaceIcon name={tpl.icon} className="w-5 h-5" />
                 </span>
                 <Badge>{tpl.category}</Badge>
@@ -73,8 +66,8 @@ export function TemplatesPage() {
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-default)] text-[#C4B5FD]">
-                <Mic className="w-3 h-3" />
+              <div className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-default)] text-[var(--text-primary)]">
+                <Mic className="w-3 h-3 text-[#3DD68C]" />
                 {isRtl ? tpl.suggestedVoiceAr : tpl.suggestedVoiceEn}
               </div>
             </div>

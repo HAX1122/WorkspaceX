@@ -51,7 +51,7 @@ export function WorkspaceEditorPage() {
   const [category, setCategory] = useState(existing?.category || 'General');
   const [hotkey, setHotkey] = useState(existing?.hotkey || '');
   const [icon, setIcon] = useState(existing?.icon || 'Code2');
-  const [color, setColor] = useState(existing?.color || '#6A63E9');
+  const [color, setColor] = useState(existing?.color || '#F5F5F3');
   const [launchDelayMs, setLaunchDelayMs] = useState(existing?.launchDelayMs ?? settings.workspaces.defaultLaunchDelayMs);
   const [smartLaunch, setSmartLaunch] = useState(existing?.smartLaunch ?? settings.workspaces.smartLaunchDefault);
   const [items, setItems] = useState<WorkspaceItem[]>(existing?.items || []);
@@ -532,13 +532,13 @@ export function WorkspaceEditorPage() {
                         {item.iconDataUrl ? (
                           <img src={item.iconDataUrl} alt="" className="w-5 h-5 object-contain" />
                         ) : item.type === 'website' ? (
-                          <Globe className="w-4 h-4 text-sky-400" />
+                          <Globe className="w-4 h-4 text-[var(--text-secondary)]" />
                         ) : item.type === 'folder' ? (
-                          <FolderOpen className="w-4 h-4 text-amber-400" />
+                          <FolderOpen className="w-4 h-4 text-[#F0B24A]" />
                         ) : item.type === 'file' ? (
-                          <File className="w-4 h-4 text-emerald-400" />
+                          <File className="w-4 h-4 text-[#3DD68C]" />
                         ) : (
-                          <AppWindow className="w-4 h-4 text-[#A78BFA]" />
+                          <AppWindow className="w-4 h-4 text-[var(--text-primary)]" />
                         )}
                       </span>
                       <div className="min-w-0 flex-1">

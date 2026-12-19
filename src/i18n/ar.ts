@@ -284,7 +284,7 @@ export const ar = {
     },
     languageLabel: 'لغة الواجهة',
     themeLabel: 'المظهر',
-    themeDark: 'داكن (WorkspaceX Dark)',
+    themeDark: 'داكن (Obsidian Monochrome)',
     themeLight: 'فاتح (Light)',
     themeSystem: 'مطابق لنظام Windows',
     reducedMotion: 'تقليل الحركة والمؤثرات البصرية',

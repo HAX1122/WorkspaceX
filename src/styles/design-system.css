@@ -1,81 +1,89 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   WorkspaceX 2.0 — Central Design System Tokens
-   Reflects Hatem Alharbi's precision minimalism + WorkspaceX signature indigo/violet depth
+   WorkspaceX 2.0 — Hatem Alharbi (hatm.site) Obsidian Monochrome Chrome System
+   Exact palette, typography (IBM Plex Sans Arabic + JetBrains Mono), and editorial polish
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #080C16;
-  --bg-surface: #0D1321;
-  --bg-elevated: #131B2E;
-  --bg-inset: #060911;
-  --bg-glass: rgba(13, 19, 33, 0.78);
-  --bg-hover: rgba(106, 99, 233, 0.11);
-  --bg-active: rgba(106, 99, 233, 0.18);
+  --bg-canvas: #060607;
+  --bg-surface: #0D0D10;
+  --bg-elevated: #141418;
+  --bg-inset: #08080A;
+  --bg-glass: rgba(8, 8, 10, 0.82);
+  --bg-hover: rgba(255, 255, 255, 0.065);
+  --bg-active: rgba(255, 255, 255, 0.11);
 
-  --border-default: #1D283A;
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --border-accent: rgba(106, 99, 233, 0.45);
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-accent: rgba(255, 255, 255, 0.26);
 
-  --primary: #6A63E9;
-  --primary-hover: #7B74F5;
-  --accent: #9560F0;
-  --gradient-brand: linear-gradient(135deg, #6A63E9 0%, #9560F0 100%);
-  --gradient-surface: linear-gradient(180deg, rgba(19, 27, 46, 0.92) 0%, rgba(13, 19, 33, 0.96) 100%);
-  --gradient-spotlight: radial-gradient(640px circle at 50% -80px, rgba(106, 99, 233, 0.14), transparent 70%);
+  --primary: #F5F5F3;
+  --primary-hover: #FFFFFF;
+  --primary-ink: #08080A;
+  --accent: #A1A1AA;
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --gradient-brand: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(20, 20, 24, 0.94) 0%, rgba(12, 12, 15, 0.99) 100%);
+  --gradient-spotlight: radial-gradient(760px circle at 50% -110px, rgba(255, 255, 255, 0.095), transparent 68%);
+  --gradient-chrome: linear-gradient(180deg, #FFFFFF 0%, #DCDCE0 62%, #8D8D96 100%);
+
+  --text-primary: #F5F5F3;
+  --text-secondary: #C8C8CE;
+  --text-muted: #8A8A93;
 
   --status-success: #3DD68C;
-  --status-warning: #FBBF24;
-  --status-danger: #EF4444;
-  --status-info: #38BDF8;
+  --status-warning: #F0B24A;
+  --status-danger: #FF7066;
+  --status-info: #D4D4D8;
 
-  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --shadow-glow: 0 0 0 1px rgba(106, 99, 233, 0.35), 0 12px 32px rgba(106, 99, 233, 0.18);
-  --grid-line: rgba(255, 255, 255, 0.025);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow-glow: 0 20px 50px -22px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --spotlight-hover: rgba(255, 255, 255, 0.085);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #F5F7FB;
+  --bg-canvas: #F6F6F7;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #EEF2F7;
-  --bg-inset: #E8EEF5;
-  --bg-glass: rgba(255, 255, 255, 0.92);
-  --bg-hover: rgba(91, 84, 214, 0.08);
-  --bg-active: rgba(91, 84, 214, 0.14);
+  --bg-elevated: #EFEFF1;
+  --bg-inset: #EAEAEF;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-hover: rgba(9, 9, 11, 0.055);
+  --bg-active: rgba(9, 9, 11, 0.09);
 
-  --border-default: #CBD5E1;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --border-accent: rgba(91, 84, 214, 0.45);
+  --border-default: rgba(9, 9, 11, 0.11);
+  --border-subtle: rgba(9, 9, 11, 0.07);
+  --border-strong: rgba(9, 9, 11, 0.2);
+  --border-accent: rgba(9, 9, 11, 0.34);
 
-  --primary: #5B54D6;
-  --primary-hover: #6A63E9;
-  --accent: #7C3AED;
-  --gradient-brand: linear-gradient(135deg, #5B54D6 0%, #7C3AED 100%);
-  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-  --gradient-spotlight: radial-gradient(640px circle at 50% -80px, rgba(91, 84, 214, 0.08), transparent 70%);
+  --primary: #09090B;
+  --primary-hover: #18181B;
+  --primary-ink: #F5F5F3;
+  --accent: #52525B;
 
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --gradient-brand: linear-gradient(180deg, #18181B 0%, #09090B 100%);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #FAFAFB 100%);
+  --gradient-spotlight: radial-gradient(760px circle at 50% -110px, rgba(9, 9, 11, 0.05), transparent 68%);
+  --gradient-chrome: linear-gradient(180deg, #09090B 0%, #27272A 68%, #52525B 100%);
+
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
 
   --status-success: #059669;
   --status-warning: #D97706;
   --status-danger: #DC2626;
-  --status-info: #0284C7;
+  --status-info: #27272A;
 
-  --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --shadow-glow: 0 0 0 1px rgba(91, 84, 214, 0.25), 0 10px 24px rgba(91, 84, 214, 0.14);
-  --grid-line: rgba(15, 23, 42, 0.035);
+  --shadow-card: 0 4px 18px rgba(9, 9, 11, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-glow: 0 14px 36px -16px rgba(9, 9, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --grid-line: rgba(9, 9, 11, 0.04);
+  --spotlight-hover: rgba(9, 9, 11, 0.045);
 }
 
 * {
@@ -93,30 +101,51 @@ body,
   text-rendering: optimizeLegibility;
 }
 
+body,
+button,
+input,
+textarea,
+select,
+option {
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: "Inter", "Tajawal", system-ui, -apple-system, sans-serif;
-}
-
-html[dir="rtl"] body {
-  font-family: "Tajawal", "Inter", system-ui, -apple-system, sans-serif;
 }
 
 body.transparent-window {
   background: transparent !important;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
 .font-mono-tech {
-  font-family: "JetBrains Mono", Consolas, monospace;
+  font-family: "JetBrains Mono", "IBM Plex Sans Arabic", Consolas, monospace;
   direction: ltr;
   unicode-bidi: isolate;
 }
 
-/* Arabic descender-dot safe heading helper */
+/* Chrome / Silver Display Gradient — generous bottom padding preserves Arabic dots (ي, ب) */
+.text-gradient-chrome {
+  background: var(--gradient-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.14em;
+  line-height: 1.28;
+}
+
 .heading-ar-safe {
-  line-height: 1.3;
-  padding-bottom: 4px;
+  line-height: 1.28;
+  padding-bottom: 0.12em;
 }
 
 /* Custom Titlebar Drag Regions */
@@ -128,88 +157,97 @@ body.transparent-window {
   -webkit-app-region: no-drag;
 }
 
-/* Subtle Architectural Surface & Glass Utilities */
+/* Architectural 56px Line Grid + Overhead Monochrome Spotlight (hatm.site signature) */
 .wx-canvas-bg {
   background-color: var(--bg-canvas);
   background-image:
     var(--gradient-spotlight),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-size: 100% 100%, 56px 56px, 56px 56px;
 }
 
+/* Signature Obsidian Editorial Bento Card */
 .wx-card {
+  position: relative;
   background: var(--gradient-surface);
   border: 1px solid var(--border-default);
   box-shadow: var(--shadow-card);
-  border-radius: 16px;
-  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  border-radius: 20px;
+  transition: border-color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
 }
 
 .wx-card-interactive:hover {
   border-color: var(--border-accent);
   box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
 }
 
 .wx-glass {
   background: var(--bg-glass);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-default);
 }
 
+/* High-Contrast Inverted Editorial Primary CTA (hatm.site signature) */
 .wx-btn-primary {
-  background: var(--gradient-brand);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 16px rgba(106, 99, 233, 0.3);
-  transition: filter 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  transition: background-color 200ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
 }
 
 .wx-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-  box-shadow: 0 6px 22px rgba(106, 99, 233, 0.42);
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -10px rgba(255, 255, 255, 0.28);
 }
 
 .wx-btn-primary:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 .wx-btn-primary:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
+/* Hairline Monochrome Secondary Button */
 .wx-btn-secondary {
-  background: var(--bg-elevated);
+  background: var(--bg-hover);
   color: var(--text-primary);
+  font-weight: 500;
   border: 1px solid var(--border-default);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 .wx-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-active);
   border-color: var(--border-accent);
-  background: var(--bg-hover);
+  transform: translateY(-1px);
 }
 
 .wx-input {
   background: var(--bg-inset);
   color: var(--text-primary);
   border: 1px solid var(--border-default);
-  border-radius: 10px;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  border-radius: 12px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .wx-input:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(106, 99, 233, 0.22);
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 3px var(--bg-active);
 }
 
 .wx-kbd {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 11px;
   padding: 2px 7px;
-  border-radius: 6px;
+  border-radius: 7px;
   background: var(--bg-inset);
   border: 1px solid var(--border-default);
   color: var(--text-secondary);
@@ -218,7 +256,7 @@ body.transparent-window {
   align-items: center;
 }
 
-/* Refined thin scrollbars */
+/* Monochrome Scrollbar (hatm.site) */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -229,12 +267,17 @@ body.transparent-window {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 99px;
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-ink);
 }
 
 /* Reduced Motion support */

@@ -23,15 +23,16 @@
 - **Horizontal & Splash Lockups:** `logo-horizontal.svg/.png`, `logo-splash.svg/.png`
 - **Developer Mark:** `hatem-emblem.svg` (Hatem Alharbi's Kinetic H-Slash mark, used exclusively on the About screen)
 
-## Color Palette Tokens
+## Color Palette Tokens (Hatem Alharbi · hatm.site Obsidian Monochrome Chrome)
 
 | Token | Dark (Default) | Light |
 | :--- | :--- | :--- |
-| `--bg-canvas` | `#080C16` | `#F8FAFC` |
-| `--bg-surface` | `#0D1321` | `#FFFFFF` |
-| `--bg-elevated` | `#131B2E` | `#F1F5F9` |
-| `--border-default` | `#1D283A` | `#E2E8F0` |
-| `--accent-primary` | `#6A63E9` | `#5B54D6` |
-| `--accent-secondary` | `#9560F0` | `#7C3AED` |
-| `--text-primary` | `#F8FAFC` | `#0F172A` |
-| `--text-secondary` | `#94A3B8` | `#475569` |
+| `--bg-canvas` | `#060607` | `#F6F6F7` |
+| `--bg-surface` | `#0D0D10` / `#111114` | `#FFFFFF` |
+| `--bg-elevated` | `#141418` | `#EFEFF1` |
+| `--border-default` | `rgba(255,255,255,0.09)` | `rgba(9,9,11,0.11)` |
+| `--primary` (Inverted CTA) | `#F5F5F3` (`ink #08080A`) | `#09090B` (`ink #F5F5F3`) |
+| `--text-primary` | `#F5F5F3` | `#09090B` |
+| `--text-secondary` | `#C8C8CE` | `#52525B` |
+| Semantic Status | `#3DD68C` / `#F0B24A` / `#FF7066` | `#059669` / `#D97706` / `#DC2626` |
+| Typography | `IBM Plex Sans Arabic` + `JetBrains Mono` | `IBM Plex Sans Arabic` + `JetBrains Mono` |

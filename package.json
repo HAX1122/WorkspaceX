@@ -25,6 +25,7 @@
     "dist:dir": "npm run build && electron-builder --win --dir --x64"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/inter": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/tajawal": "^5.2.5",
@@ -82,11 +83,15 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.ico",
@@ -104,7 +109,10 @@
       "installerIcon": "build/installer-icon.ico",
       "uninstallerIcon": "build/installer-icon.ico",
       "installerHeaderIcon": "build/installer-icon.ico",
-      "installerLanguages": ["en_US", "ar_SA"],
+      "installerLanguages": [
+        "en_US",
+        "ar_SA"
+      ],
       "language": "1033",
       "displayLanguageSelector": true,
       "runAfterFinish": true,

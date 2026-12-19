@@ -1,5 +1,6 @@
 import React from 'react';
 import { clsx } from 'clsx';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
   Camera,
@@ -27,6 +28,7 @@ import {
 import { useApp, type NavRoute } from '@/context/AppContext';
 import { WorkspaceXMark } from '@/lib/icons';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
+import { CursorGlow } from './MotionPrimitives';
 import { ToastViewport } from './ui';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -98,29 +100,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col wx-canvas-bg text-[var(--text-primary)] select-none overflow-hidden">
-      {/* Custom Frameless Titlebar */}
-      <header className="h-12 shrink-0 flex items-center justify-between px-3 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/90 backdrop-blur-md drag-region">
+    <div className="h-screen w-screen flex flex-col wx-canvas-bg text-[var(--text-primary)] select-none overflow-hidden relative">
+      {/* Exact hatm.site smooth ambient cursor spotlight */}
+      <CursorGlow enabled={!settings.appearance.reducedMotion && resolvedTheme === 'dark'} />
+
+      {/* Custom Frameless Glass Titlebar */}
+      <header className="h-12 shrink-0 flex items-center justify-between px-3 border-b border-[var(--border-default)] bg-[var(--bg-glass)] backdrop-blur-xl drag-region z-20">
         <div className="flex items-center gap-2.5 no-drag">
           <WorkspaceXMark size={24} />
-          <span className="font-bold text-sm tracking-tight">
-            Workspace<span className="text-[var(--accent)]">X</span>
+          <span dir="ltr" className="font-bold text-sm tracking-tight text-[var(--text-primary)]">
+            Workspace<span className="text-[var(--text-muted)]">X</span>
           </span>
-          <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-md bg-[var(--primary)]/15 text-[#A78BFA] border border-[var(--primary)]/30">
+          <span className="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-md bg-[var(--bg-active)] text-[var(--text-primary)] border border-[var(--border-strong)]">
             2.0
           </span>
         </div>
 
         {/* Center Status & Quick Tools */}
         <div className="flex items-center gap-2 no-drag">
-          {/* Quick Launcher Trigger */}
           <button
             type="button"
             onClick={() => handleWindowControl('toggle-quick')}
-            className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-default)] hover:border-[var(--border-accent)] text-xs text-[var(--text-secondary)] transition-colors cursor-pointer"
+            className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-default)] hover:border-[var(--border-accent)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
             title={t.dashboard.quickLauncher}
           >
-            <Command className="w-3.5 h-3.5 text-[var(--primary)]" />
+            <Command className="w-3.5 h-3.5 text-[var(--text-primary)]" />
             <span>{t.dashboard.quickLauncher}</span>
             <span className="wx-kbd">{settings.shortcuts.quickLauncher || 'Alt+Space'}</span>
           </button>
@@ -132,9 +136,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className={clsx(
               'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer',
               voiceStatus.listening
-                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35'
+                ? 'bg-[#3DD68C]/12 text-[#3DD68C] border-[#3DD68C]/35'
                 : voiceStatus.pausedUntil
-                  ? 'bg-amber-500/15 text-amber-400 border-amber-500/35'
+                  ? 'bg-[#F0B24A]/12 text-[#F0B24A] border-[#F0B24A]/35'
                   : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--border-accent)]'
             )}
             title={voiceStatus.listening ? t.dashboard.voiceListeningOn : t.dashboard.voiceListeningOff}
@@ -143,9 +147,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className={clsx(
                 'w-2 h-2 rounded-full',
                 voiceStatus.listening
-                  ? 'bg-emerald-400 animate-pulse'
+                  ? 'bg-[#3DD68C] animate-pulse'
                   : voiceStatus.pausedUntil
-                    ? 'bg-amber-400'
+                    ? 'bg-[#F0B24A]'
                     : 'bg-[var(--text-muted)]'
               )}
             />
@@ -164,7 +168,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setRoute('focus')}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#6A63E9]/20 border border-[#6A63E9]/40 text-xs font-mono-tech text-[#C4B5FD] cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-active)] border border-[var(--border-strong)] text-xs font-mono-tech text-[var(--text-primary)] cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5" />
               {String(Math.floor(focusTimer.secondsLeft / 60)).padStart(2, '0')}:
@@ -229,7 +233,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => handleWindowControl('close')}
-            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-white hover:bg-red-500/85 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-white hover:bg-[#FF7066]/85 transition-colors cursor-pointer"
             title={settings.background.minimizeToTrayOnClose ? t.settings.minimizeToTray : t.common.close}
           >
             <X className="w-4 h-4" />
@@ -238,9 +242,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Workspace Container */}
-      <div className="flex-1 flex min-h-0 overflow-hidden">
+      <div className="flex-1 flex min-h-0 overflow-hidden z-10">
         {/* Sidebar */}
-        <aside className="w-60 shrink-0 border-e border-[var(--border-default)] bg-[var(--bg-surface)]/80 backdrop-blur-md flex flex-col justify-between p-3 overflow-y-auto">
+        <aside className="w-60 shrink-0 border-e border-[var(--border-default)] bg-[var(--bg-surface)]/85 backdrop-blur-xl flex flex-col justify-between p-3 overflow-y-auto">
           <nav className="flex flex-col gap-4">
             {navGroups.map((group, gIdx) => (
               <div key={gIdx} className="flex flex-col gap-1">
@@ -259,7 +263,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className={clsx(
                         'relative flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer',
                         active
-                          ? 'bg-[var(--bg-active)] text-[var(--text-primary)] border border-[var(--border-accent)]'
+                          ? 'bg-[var(--bg-active)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-sm'
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] border border-transparent'
                       )}
                     >
@@ -267,7 +271,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <Icon
                           className={clsx(
                             'w-4 h-4 shrink-0',
-                            active ? 'text-[var(--primary)]' : 'text-[var(--text-muted)]'
+                            active ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
                           )}
                         />
                         <span className="truncate">{item.label}</span>
@@ -277,10 +281,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                           className={clsx(
                             'font-mono-tech text-[10px] px-1.5 py-0.5 rounded-full',
                             item.id === 'voice'
-                              ? 'bg-emerald-500/20 text-emerald-400'
+                              ? 'bg-[#3DD68C]/15 text-[#3DD68C]'
                               : item.id === 'insights'
-                                ? 'bg-amber-500/20 text-amber-400'
-                                : 'bg-[#6A63E9]/20 text-[#C4B5FD]'
+                                ? 'bg-[#F0B24A]/15 text-[#F0B24A]'
+                                : 'bg-[var(--bg-active)] text-[var(--text-primary)]'
                           )}
                         >
                           {item.badge}
@@ -296,15 +300,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* Subtle Local Privacy Footer */}
           <div className="pt-3 mt-3 border-t border-[var(--border-subtle)] px-2">
             <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-[#3DD68C] shrink-0" />
               <span className="truncate">{t.app.offlineBadge}</span>
             </div>
           </div>
         </aside>
 
-        {/* Scrollable Content Viewport */}
+        {/* Scrollable Content Viewport with hatm.site blur+lift pop-in page transitions */}
         <main className="flex-1 min-w-0 overflow-y-auto p-6 lg:p-8 select-text">
-          <div className="max-w-6xl mx-auto">{children}</div>
+          <div className="max-w-6xl mx-auto">
+            {settings.appearance.reducedMotion ? (
+              <div>{children}</div>
+            ) : (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={route}
+                  initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {children}
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </div>
         </main>
       </div>
 

@@ -398,7 +398,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     theme: 'dark',
     reducedMotion: false,
     compactDensity: false,
-    accentColor: '#6A63E9',
+    accentColor: '#F5F5F3',
   },
   workspaces: {
     defaultLaunchDelayMs: 400,

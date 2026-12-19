@@ -1,37 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <radialGradient id="wxTileBg" cx="26%" cy="18%" r="88%">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="52%" stop-color="#0B101E"/>
-      <stop offset="100%" stop-color="#060911"/>
+    <radialGradient id="wxTileBg" cx="30%" cy="22%" r="84%">
+      <stop offset="0%" stop-color="#1C1C22"/>
+      <stop offset="56%" stop-color="#0A0A0D"/>
+      <stop offset="100%" stop-color="#050506"/>
     </radialGradient>
-    <linearGradient id="wxPrimary" x1="104" y1="104" x2="408" y2="408" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7B74F5"/>
-      <stop offset="48%" stop-color="#6A63E9"/>
-      <stop offset="100%" stop-color="#9560F0"/>
-    </linearGradient>
-    <linearGradient id="wxBladeLight" x1="130" y1="116" x2="380" y2="396" gradientUnits="userSpaceOnUse">
+    <linearGradient id="wxChrome" x1="112" y1="104" x2="404" y2="408" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#CBD5E1"/>
+      <stop offset="58%" stop-color="#D4D4D8"/>
+      <stop offset="100%" stop-color="#71717A"/>
     </linearGradient>
-    <linearGradient id="wxPaneBack" x1="96" y1="96" x2="312" y2="312" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6A63E9" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#6A63E9" stop-opacity="0.06"/>
+    <linearGradient id="wxBladePure" x1="128" y1="120" x2="384" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4E4E7"/>
     </linearGradient>
-    <linearGradient id="wxPaneFront" x1="200" y1="200" x2="416" y2="416" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#9560F0" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#0D1321" stop-opacity="0.72"/>
+    <linearGradient id="wxPaneBack" x1="98" y1="98" x2="312" y2="312" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="wxPaneFront" x1="200" y1="200" x2="414" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.9"/>
     </linearGradient>
   </defs>
-  <!-- Obsidian Squircle Base -->
   <rect width="512" height="512" rx="116" fill="url(#wxTileBg)"/>
-  <rect x="4" y="4" width="504" height="504" rx="112" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="6"/>
-  <!-- Overlapping Workspace Window Panes -->
-  <rect x="98" y="98" width="214" height="214" rx="38" fill="url(#wxPaneBack)" stroke="#6A63E9" stroke-opacity="0.62" stroke-width="12"/>
-  <rect x="200" y="200" width="214" height="214" rx="38" fill="url(#wxPaneFront)" stroke="#9560F0" stroke-opacity="0.72" stroke-width="12"/>
-  <!-- Precision Kinetic X Nexus -->
-  <path d="M144 144L368 368" stroke="url(#wxBladeLight)" stroke-width="60" stroke-linecap="round"/>
-  <path d="M368 144L144 368" stroke="url(#wxPrimary)" stroke-width="60" stroke-linecap="round"/>
-  <!-- Specular Core Dot -->
-  <circle cx="256" cy="256" r="24" fill="#F8FAFC"/>
+  <rect x="4" y="4" width="504" height="504" rx="112" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="6"/>
+  <rect x="98" y="98" width="214" height="214" rx="38" fill="url(#wxPaneBack)" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="11"/>
+  <rect x="200" y="200" width="214" height="214" rx="38" fill="url(#wxPaneFront)" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="11"/>
+  <path d="M144 144L368 368" stroke="url(#wxBladePure)" stroke-width="60" stroke-linecap="round"/>
+  <path d="M368 144L144 368" stroke="url(#wxChrome)" stroke-width="60" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="24" fill="#060607" stroke="#FFFFFF" stroke-width="10"/>
 </svg>

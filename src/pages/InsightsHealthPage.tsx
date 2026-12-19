@@ -15,6 +15,7 @@ import type { HealthIssue, UsageInsights } from '@shared/types';
 import { useApp } from '@/context/AppContext';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { Badge, Button, Card, SectionHeader } from '@/components/ui';
+import { AnimatedCounter } from '@/components/MotionPrimitives';
 
 export function InsightsHealthPage() {
   const { workspaces, saveWorkspace, refreshAll, t, isRtl, pushToast } = useApp();
@@ -79,27 +80,31 @@ export function InsightsHealthPage() {
         {[
           {
             label: t.insights.totalWorkspaces,
-            value: insights?.totalWorkspaces ?? workspaces.length,
+            num: insights?.totalWorkspaces ?? workspaces.length,
+            suffix: '',
             icon: Layers,
-            color: 'text-[#6A63E9]',
+            color: 'text-[var(--text-primary)]',
           },
           {
             label: t.insights.totalLaunches,
-            value: insights?.totalLaunches ?? 0,
+            num: insights?.totalLaunches ?? 0,
+            suffix: '',
             icon: Rocket,
-            color: 'text-[#9560F0]',
+            color: 'text-[var(--text-primary)]',
           },
           {
             label: t.insights.focusMinutes,
-            value: `${insights?.totalFocusMinutes ?? 0}m`,
+            num: insights?.totalFocusMinutes ?? 0,
+            suffix: 'm',
             icon: Clock,
-            color: 'text-sky-400',
+            color: 'text-[var(--text-secondary)]',
           },
           {
             label: t.insights.successRate,
-            value: insights?.itemSuccessRate !== null && insights?.itemSuccessRate !== undefined ? `${insights.itemSuccessRate}%` : '—',
+            num: insights?.itemSuccessRate ?? null,
+            suffix: '%',
             icon: Activity,
-            color: 'text-emerald-400',
+            color: 'text-[#3DD68C]',
           },
         ].map((kpi, idx) => {
           const Icon = kpi.icon;
@@ -107,7 +112,9 @@ export function InsightsHealthPage() {
             <Card key={idx} className="p-5 flex items-start justify-between">
               <div>
                 <div className="text-xs text-[var(--text-secondary)]">{kpi.label}</div>
-                <div className="font-mono-tech text-3xl font-bold mt-2">{kpi.value}</div>
+                <div className="font-mono-tech text-3xl font-bold mt-2">
+                  {kpi.num === null ? '—' : <AnimatedCounter value={kpi.num} suffix={kpi.suffix} />}
+                </div>
               </div>
               <Icon className={`w-5 h-5 ${kpi.color}`} />
             </Card>
@@ -214,7 +221,7 @@ export function InsightsHealthPage() {
                     title={`${h.hour}:00 — ${h.count}`}
                     style={{ height: `${Math.max(4, Math.round((h.count / maxHourCount) * 100))}%` }}
                     className={`w-full rounded-t-sm ${
-                      h.count > 0 ? 'bg-gradient-to-t from-[#6A63E9] to-[#9560F0]' : 'bg-[var(--border-default)]/50'
+                      h.count > 0 ? 'bg-gradient-to-t from-white/50 to-white' : 'bg-[var(--border-default)]'
                     }`}
                   />
                   {h.hour % 6 === 0 && (

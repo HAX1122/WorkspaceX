@@ -31,7 +31,7 @@ A modern Windows desktop workspace orchestrator with one-click launching, multi-
 
 ### أبرز المميزات
 
-- **هوية بصرية جديدة بالكامل:** وضع داكن مريح للعين (`#080C16` / `#0D1321` / `#6A63E9` / `#9560F0`)، دعم الوضع الفاتح ووضع النظام، تقليل الحركة، وخطوط `Tajawal` و`Inter` و`JetBrains Mono` مدمجة للعمل دون إنترنت.
+- **هوية بصرية مطابقة لموقعك (`hatm.site` — Obsidian Monochrome Chrome):** خلفية Obsidian عميقة (`#060607` / `#111114`)، أزرار عالية التباين (`#F5F5F3` بنص `#08080A`)، تدرج Chrome فضي للعناوين، خطوط `IBM Plex Sans Arabic` و`JetBrains Mono` مدمجة للعمل دون إنترنت، وحركات `CursorGlow` و`SpotlightCard` مع ميلان 3D و`Reveal` للانبثاق السلس.
 - **التحكم الصوتي المحلي (Voice Launch — 100% Offline):** عيّن عبارات صوتية مخصصة لكل مساحة (مثل «يلا نبرمج»، «وقت المذاكرة»، «قيم تايم») مع دعم العربية واللهجة السعودية والإنجليزية، ومحرك هجين (بصمة صوتية فورية MFCC+DTW دون تحميل + Whisper محلي اختياري)، وثلاثة أوضاع: Direct Launch وWake Word وPush to Talk.
 - **العمل في الخلفية (Background Mode):** دعم كامل لشريط النظام Windows System Tray، التشغيل التلقائي مع Windows، التشغيل الصامت، منع تكرار النسخ، والتوقف التلقائي للميكروفون عند قفل الشاشة.
 - **المشغّل السريع والوضع المصغّر:** نافذة Quick Launcher العائمة عبر `Alt+Space`، ونافذة Mini Mode المثبتة فوق النوافذ.
@@ -66,7 +66,7 @@ WorkspaceX 2.0 is a ground-up redesign and engineering overhaul delivering a cal
 
 ### Highlights
 
-- **Centralized Design System & New Brand Identity:** Custom dark obsidian-indigo palette (`#080C16` / `#0D1321` / `#6A63E9` / `#9560F0`), Light & Windows System themes, Reduced Motion support, offline bundled `Tajawal`, `Inter`, and `JetBrains Mono`, and a redesigned geometric Overlapping Windows + Kinetic X emblem.
+- **Hatem Alharbi (`hatm.site`) Obsidian Monochrome Chrome Identity:** Deep Obsidian canvas (`#060607` / `#111114`), high-contrast inverted primary CTAs (`#F5F5F3` / `#08080A`), chrome display gradients, bundled offline `IBM Plex Sans Arabic` + `JetBrains Mono`, Light & Windows System themes, `CursorGlow`, `SpotlightCard` with subtle 3D tilt, `Reveal` blur+lift pop-ins, and Reduced Motion support.
 - **100% Offline Voice Launch:** Assign custom Arabic (including Saudi dialect) and English phrases to any workspace. Powered by a hybrid local engine (instant zero-download MFCC+DTW voice fingerprinting + optional locally cached Whisper ONNX) with Direct Launch, Wake Word, and Push-to-Talk modes.
 - **Background Mode & System Tray:** Minimize to tray on close, single-instance lock, optional Start with Windows & Start Minimized, PowerMonitor Sleep/Hibernate recovery, and automatic mic pause on Windows Lock Screen.
 - **Quick Launcher (`Alt+Space`) & Mini Mode:** Instant floating launcher and compact always-on-top dock.
@@ -115,8 +115,8 @@ Get-FileHash -LiteralPath .\WorkspaceX-Portable-2.0.0.exe -Algorithm SHA256
 ```
 
 ```text
-WorkspaceX-Setup-2.0.0.exe    : 9faebf77f0bae937f7bd5799c33cf925d374666337bbc11d84f475f58846306e (176.67 MiB)
-WorkspaceX-Portable-2.0.0.exe : 692c7c0e4d912e0126611cc5b4cec208649f149c1e4365588e1429765671cf1c (176.42 MiB)
+WorkspaceX-Setup-2.0.0.exe    : 1d85693379c82406df6ece6c6e93e6d75b640af8e17e14d451c775ac68c1b293 (177.15 MiB)
+WorkspaceX-Portable-2.0.0.exe : cc7e5cf0ce192474a2919484085428700cb3452a6b56e478b366efc28e6c64a4 (176.91 MiB)
 ```
 
 ---

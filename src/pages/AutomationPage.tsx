@@ -190,7 +190,7 @@ export function AutomationPage() {
             return (
               <Card key={rule.id} className="p-4 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="w-10 h-10 rounded-xl bg-[#6A63E9]/15 border border-[#6A63E9]/35 flex items-center justify-center text-[var(--primary)]">
+                  <span className="w-10 h-10 rounded-xl bg-[var(--bg-active)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-primary)]">
                     <Icon className="w-5 h-5" />
                   </span>
                   <div className="min-w-0">

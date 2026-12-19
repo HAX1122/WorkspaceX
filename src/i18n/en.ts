@@ -286,7 +286,7 @@ export const en: TranslationDict = {
     },
     languageLabel: 'Interface Language',
     themeLabel: 'Theme Mode',
-    themeDark: 'Dark (WorkspaceX Dark)',
+    themeDark: 'Dark (Obsidian Monochrome)',
     themeLight: 'Light',
     themeSystem: 'Sync with Windows',
     reducedMotion: 'Reduce motion and visual animations',

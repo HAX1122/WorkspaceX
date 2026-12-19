@@ -54,15 +54,16 @@ export const WORKSPACE_ICONS: Record<string, LucideIcon> = {
 
 export const WORKSPACE_ICON_KEYS = Object.keys(WORKSPACE_ICONS);
 
+// Refined Obsidian Monochrome + Semantic Editorial Accents
 export const WORKSPACE_COLORS = [
-  '#6A63E9',
-  '#9560F0',
-  '#3B82F6',
-  '#0EA5E9',
-  '#10B981',
-  '#F59E0B',
-  '#EC4899',
-  '#EF4444',
+  '#F5F5F3',
+  '#A1A1AA',
+  '#3DD68C',
+  '#F0B24A',
+  '#FF7066',
+  '#D4D4D8',
+  '#71717A',
+  '#38BDF8',
 ];
 
 export function WorkspaceIcon({
@@ -89,24 +90,24 @@ export function WorkspaceXMark({ size = 32, className = '' }: { size?: number; c
       aria-hidden="true"
     >
       <defs>
-        <radialGradient id="wxMarkBg" cx="26%" cy="18%" r="88%">
-          <stop offset="0%" stopColor="#172038" />
-          <stop offset="52%" stopColor="#0B101E" />
-          <stop offset="100%" stopColor="#060911" />
+        <radialGradient id="wxMarkBg" cx="30%" cy="22%" r="84%">
+          <stop offset="0%" stopColor="#1C1C22" />
+          <stop offset="56%" stopColor="#0A0A0D" />
+          <stop offset="100%" stopColor="#050506" />
         </radialGradient>
-        <linearGradient id="wxMarkPrimary" x1="104" y1="104" x2="408" y2="408" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#7B74F5" />
-          <stop offset="50%" stopColor="#6A63E9" />
-          <stop offset="100%" stopColor="#9560F0" />
+        <linearGradient id="wxMarkChrome" x1="112" y1="104" x2="404" y2="408" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="58%" stopColor="#D4D4D8" />
+          <stop offset="100%" stopColor="#71717A" />
         </linearGradient>
       </defs>
       <rect width="512" height="512" rx="116" fill="url(#wxMarkBg)" />
-      <rect x="4" y="4" width="504" height="504" rx="112" stroke="#FFFFFF" strokeOpacity="0.14" strokeWidth="6" />
-      <rect x="98" y="98" width="214" height="214" rx="38" fill="#6A63E9" fillOpacity="0.22" stroke="#6A63E9" strokeOpacity="0.65" strokeWidth="12" />
-      <rect x="200" y="200" width="214" height="214" rx="38" fill="#9560F0" fillOpacity="0.18" stroke="#9560F0" strokeOpacity="0.72" strokeWidth="12" />
-      <path d="M144 144L368 368" stroke="#F8FAFC" strokeWidth="60" strokeLinecap="round" />
-      <path d="M368 144L144 368" stroke="url(#wxMarkPrimary)" strokeWidth="60" strokeLinecap="round" />
-      <circle cx="256" cy="256" r="24" fill="#F8FAFC" />
+      <rect x="4" y="4" width="504" height="504" rx="112" stroke="#FFFFFF" strokeOpacity="0.2" strokeWidth="6" />
+      <rect x="98" y="98" width="214" height="214" rx="38" fill="#FFFFFF" fillOpacity="0.08" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="11" />
+      <rect x="200" y="200" width="214" height="214" rx="38" fill="#141418" fillOpacity="0.82" stroke="#FFFFFF" strokeOpacity="0.44" strokeWidth="11" />
+      <path d="M144 144L368 368" stroke="#FFFFFF" strokeWidth="60" strokeLinecap="round" />
+      <path d="M368 144L144 368" stroke="url(#wxMarkChrome)" strokeWidth="60" strokeLinecap="round" />
+      <circle cx="256" cy="256" r="24" fill="#060607" stroke="#FFFFFF" strokeWidth="10" />
     </svg>
   );
 }

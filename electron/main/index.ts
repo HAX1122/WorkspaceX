@@ -116,7 +116,7 @@ function createMainWindow(): BrowserWindow {
     minHeight: 640,
     frame: false,
     title: 'WorkspaceX 2.0',
-    backgroundColor: '#080C16',
+    backgroundColor: '#060607',
     icon: resolveBrandPath('app-icon.ico'),
     show: false,
     webPreferences: {

@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
   <defs>
     <radialGradient id="spGlow" cx="50%" cy="38%" r="54%">
-      <stop offset="0%" stop-color="#6A63E9" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#080C16" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060607" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="spTile" cx="26%" cy="18%" r="88%">
-      <stop offset="0%" stop-color="#172038"/>
-      <stop offset="100%" stop-color="#060911"/>
+    <radialGradient id="spTile" cx="28%" cy="20%" r="86%">
+      <stop offset="0%" stop-color="#1C1C22"/>
+      <stop offset="100%" stop-color="#050506"/>
     </radialGradient>
-    <linearGradient id="spAccent" x1="255" y1="88" x2="385" y2="218" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7B74F5"/>
-      <stop offset="100%" stop-color="#9560F0"/>
+    <linearGradient id="spChrome" x1="40" y1="40" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#8A8A93"/>
     </linearGradient>
   </defs>
-  <rect width="640" height="420" rx="28" fill="#080C16"/>
+  <rect width="640" height="420" rx="28" fill="#060607"/>
   <rect width="640" height="420" rx="28" fill="url(#spGlow)"/>
   <g transform="translate(242, 74)">
     <rect width="156" height="156" rx="38" fill="url(#spTile)"/>
-    <rect x="1.5" y="1.5" width="153" height="153" rx="36.5" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
-    <rect x="30" y="30" width="66" height="66" rx="12" fill="#6A63E9" fill-opacity="0.22" stroke="#6A63E9" stroke-opacity="0.65" stroke-width="4"/>
-    <rect x="60" y="60" width="66" height="66" rx="12" fill="#9560F0" fill-opacity="0.18" stroke="#9560F0" stroke-opacity="0.72" stroke-width="4"/>
-    <path d="M44 44L112 112" stroke="#F8FAFC" stroke-width="19" stroke-linecap="round"/>
-    <path d="M112 44L44 112" stroke="url(#spAccent)" stroke-width="19" stroke-linecap="round"/>
-    <circle cx="78" cy="78" r="7.5" fill="#F8FAFC"/>
+    <rect x="1.5" y="1.5" width="153" height="153" rx="36.5" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+    <rect x="30" y="30" width="66" height="66" rx="12" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="4"/>
+    <rect x="60" y="60" width="66" height="66" rx="12" fill="#111114" fill-opacity="0.8" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4"/>
+    <path d="M44 44L112 112" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>
+    <path d="M112 44L44 112" stroke="url(#spChrome)" stroke-width="19" stroke-linecap="round"/>
+    <circle cx="78" cy="78" r="7.5" fill="#060607" stroke="#FFFFFF" stroke-width="3"/>
   </g>
-  <text x="320" y="290" text-anchor="middle" fill="#F8FAFC" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">Workspace<tspan fill="#9560F0">X</tspan></text>
-  <text x="320" y="328" text-anchor="middle" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="500" letter-spacing="0.8">YOUR SPACE. YOUR FLOW.</text>
+  <text x="320" y="290" text-anchor="middle" fill="#F5F5F3" font-family="IBM Plex Sans Arabic, Segoe UI, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">Workspace<tspan fill="#A1A1AA">X</tspan></text>
+  <text x="320" y="328" text-anchor="middle" fill="#8A8A93" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="500" letter-spacing="2.2">YOUR SPACE. YOUR FLOW.</text>
 </svg>

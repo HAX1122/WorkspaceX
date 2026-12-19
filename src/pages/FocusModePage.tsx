@@ -79,8 +79,8 @@ export function FocusModePage() {
               />
               <defs>
                 <linearGradient id="focusGrad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#6A63E9" />
-                  <stop offset="100%" stopColor="#9560F0" />
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#8A8A93" />
                 </linearGradient>
               </defs>
             </svg>

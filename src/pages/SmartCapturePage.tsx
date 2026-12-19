@@ -94,7 +94,7 @@ export function SmartCapturePage() {
         name: finalName,
         description: isRtl ? 'تم إنشاؤها عبر الالتقاط الذكي للجلسة' : 'Created via Smart Session Capture',
         icon: 'Layers',
-        color: '#6A63E9',
+        color: '#F5F5F3',
         category: 'Captured',
         items: [...appItems, ...urlItems],
       },
