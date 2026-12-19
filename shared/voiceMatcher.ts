@@ -20,29 +20,31 @@ export function normalizeVoiceText(input: string): string {
     .replace(/گ/g, 'ق')
     .replace(/ڤ/g, 'ف');
 
-  // Common Saudi/Gulf spoken equivalences -> canonical tokens
+  // Common Saudi/Gulf spoken equivalences -> canonical tokens (Unicode-safe boundaries, since \b is ASCII-only)
   const dialectMap: Array<[RegExp, string]> = [
-    [/\bيالله\b/g, 'يلا'],
-    [/\bيالا\b/g, 'يلا'],
-    [/\bيا الله\b/g, 'يلا'],
-    [/\bقو\b/g, 'جو'],
-    [/\bجيم تايم\b/g, 'قيم تايم'],
-    [/\bغيم تايم\b/g, 'قيم تايم'],
-    [/\bقين تايم\b/g, 'قيم تايم'],
-    [/\bgame time\b/g, 'قيم تايم'],
-    [/\bوورك سبيس\b/g, 'وركسبيس'],
-    [/\bورك سبيس\b/g, 'وركسبيس'],
-    [/\bworkspace\b/g, 'وركسبيس'],
-    [/\bشغل\b/g, 'افتح'],
-    [/\bابدا\b/g, 'يلا'],
+    [/(?<=^|\s)يالله(?=$|\s)/g, 'يلا'],
+    [/(?<=^|\s)يالا(?=$|\s)/g, 'يلا'],
+    [/(?<=^|\s)يا الله(?=$|\s)/g, 'يلا'],
+    [/(?<=^|\s)قو(?=$|\s)/g, 'جو'],
+    [/(?<=^|\s)جيم تايم(?=$|\s)/g, 'قيم تايم'],
+    [/(?<=^|\s)غيم تايم(?=$|\s)/g, 'قيم تايم'],
+    [/(?<=^|\s)قين تايم(?=$|\s)/g, 'قيم تايم'],
+    [/(?<=^|\s)game time(?=$|\s)/g, 'قيم تايم'],
+    [/(?<=^|\s)وورك سبيس(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)ورك سبيس(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)workspace(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)شغل(?=$|\s)/g, 'افتح'],
+    [/(?<=^|\s)ابدا(?=$|\s)/g, 'يلا'],
   ];
+
+  // Strip punctuation BEFORE dialect mapping so trailing '!' doesn't break boundary matching
+  text = text.replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ');
+  text = text.replace(/\s+/g, ' ').trim();
 
   for (const [pattern, replacement] of dialectMap) {
     text = text.replace(pattern, replacement);
   }
 
-  // Strip punctuation, keep Arabic letters, Latin letters, digits, spaces
-  text = text.replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ');
   text = text.replace(/\s+/g, ' ').trim();
   return text;
 }

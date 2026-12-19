@@ -50,7 +50,7 @@ export class WorkspaceDatabase {
     this.configurePragmas();
 
     if (preExisted && this.needsMigration()) {
-      this.createBackup('pre-v2-upgrade');
+      this.createBackup('pre-v2-upgrade', false);
     }
 
     this.initializeSchema();
@@ -414,9 +414,22 @@ export class WorkspaceDatabase {
     try {
       this.db
         .prepare(
-          `INSERT OR REPLACE INTO wx2_workspaces
+          `INSERT INTO wx2_workspaces
           (id, name, description, icon, color, category, is_favorite, hotkey, launch_delay_ms, smart_launch, focus_config_json, created_at, updated_at, last_launched_at, launch_count, sort_order)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            name = excluded.name,
+            description = excluded.description,
+            icon = excluded.icon,
+            color = excluded.color,
+            category = excluded.category,
+            is_favorite = excluded.is_favorite,
+            hotkey = excluded.hotkey,
+            launch_delay_ms = excluded.launch_delay_ms,
+            smart_launch = excluded.smart_launch,
+            focus_config_json = excluded.focus_config_json,
+            updated_at = excluded.updated_at,
+            sort_order = excluded.sort_order`
         )
         .run(
           id,
@@ -757,7 +770,7 @@ export class WorkspaceDatabase {
 
   // ── Backups & Data Governance ──────────────────────────────────────────────
 
-  createBackup(reason = 'manual'): BackupEntry {
+  createBackup(reason = 'manual', recordTimestamp = true): BackupEntry {
     // Checkpoint WAL before copying so backup is 100% self-contained
     try {
       this.db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
@@ -772,12 +785,14 @@ export class WorkspaceDatabase {
     fs.copyFileSync(this.dbPath, destPath);
     const stat = fs.statSync(destPath);
 
-    this.saveSettings({
-      backup: {
-        ...this.getSettings().backup,
-        lastBackupAt: new Date().toISOString(),
-      },
-    });
+    if (recordTimestamp) {
+      this.saveSettings({
+        backup: {
+          ...this.getSettings().backup,
+          lastBackupAt: new Date().toISOString(),
+        },
+      });
+    }
 
     return {
       fileName,

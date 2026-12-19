@@ -91,6 +91,7 @@
       ],
       "icon": "build/icon.ico",
       "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": false,
       "artifactName": "${productName}-${target}-${version}.${ext}"
     },
     "nsis": {

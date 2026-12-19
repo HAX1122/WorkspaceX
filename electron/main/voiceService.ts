@@ -140,9 +140,10 @@ export class OfflineVoiceService {
       transformers.env.allowRemoteModels = allowDownload;
 
       const pipe = await transformers.pipeline('automatic-speech-recognition', modelId, {
-        progress_callback: (info: { progress?: number }) => {
-          if (typeof info?.progress === 'number') {
-            this.downloadProgress = Math.round(info.progress);
+        progress_callback: (info: unknown) => {
+          const rec = info as { progress?: number };
+          if (typeof rec?.progress === 'number') {
+            this.downloadProgress = Math.round(rec.progress);
             this.emitStatus();
           }
         },
