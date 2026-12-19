@@ -26,7 +26,9 @@ All **4 test suites / 15 test cases** executed and passed (`100% pass rate`, dur
 | **Live Window Enumeration (`EnumWindows`)** | PASS | Detected 4 live open desktop windows with real icons & bounds |
 | **Installed Apps Auto-Discovery** | PASS | Discovered 64 installed Start Menu applications with extracted native icons |
 | **Visual UI & RTL/LTR Verification** | PASS | Captured & visually inspected 6 screenshots (Arabic RTL Dark, Voice Studio, About Page, English LTR Dark, Workspace Editor, Light Theme) |
-| **NSIS Installer & Portable Build** | PASS | Built `WorkspaceX-Setup-2.0.0.exe` and `WorkspaceX-Portable-2.0.0.exe` |
+| **NSIS Installer & Portable Build** | PASS | Built `WorkspaceX-Setup-2.0.0.exe` (`177.15 MiB`) and `WorkspaceX-Portable-2.0.0.exe` (`176.91 MiB`) |
+| **Full Interactive E2E Suite (`scripts/e2e-qa.cjs`)** | PASS | `33/33` checks passed, `0` renderer console errors, `0` crashes across all 12 routes + Quick Launcher + Mini Mode + AR/EN & Dark/Light live switch |
+| **Packaged Binary Single-Instance Lock** | PASS | `release/win-unpacked/WorkspaceX.exe` booted in `366 ms`, blocked 2nd instance immediately (`P2_BLOCKED_EXITED: True`), zero warnings/errors in `workspacex.log` |
 
 ## 3. Startup Time & Resource Usage Benchmarks
 

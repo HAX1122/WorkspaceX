@@ -31,6 +31,7 @@ import { checkForUpdates } from './updater';
 import { OfflineVoiceService } from './voiceService';
 
 const BOOT_START_MS = Date.now();
+const APP_VERSION = app.isPackaged ? app.getVersion() : '2.0.0';
 let readyDurationMs = 0;
 
 // Keep v1-compatible %LOCALAPPDATA%\WorkspaceX data directory!
@@ -46,10 +47,10 @@ function resolveBrandPath(fileName: string): string {
   return path.join(process.cwd(), 'assets', 'brand', fileName);
 }
 
-// Single Instance Lock (Section 05)
+// Single Instance Lock (Section 05) — exit immediately before any DB/Tray/Shortcut initialization
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
-  app.quit();
+  app.exit(0);
 }
 
 let mainWindow: BrowserWindow | null = null;
@@ -683,7 +684,7 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('updates:check', async () => {
     const settings = db.getSettings();
-    const res = await checkForUpdates(app.getVersion(), settings.updates.githubRepo);
+    const res = await checkForUpdates(APP_VERSION, settings.updates.githubRepo);
     db.saveSettings({ updates: { ...settings.updates, lastCheckedAt: res.checkedAt } });
     return res;
   });
@@ -692,7 +693,7 @@ function registerIpcHandlers(): void {
     const mem = process.memoryUsage();
     const wifiSsid = await nativeHelper.getWifiSsid();
     return {
-      version: app.getVersion(),
+      version: APP_VERSION,
       dbPath: db.dbPath,
       backupsDir: db.backupsDir,
       logPath: logger.getLogPath(),
@@ -707,11 +708,12 @@ function registerIpcHandlers(): void {
   ipcMain.handle('app:quit', () => performFullQuit());
 }
 
-app.on('second-instance', () => {
-  ensureMainWindowVisible();
-});
+if (gotLock) {
+  app.on('second-instance', () => {
+    ensureMainWindowVisible();
+  });
 
-app.whenReady().then(() => {
+  app.whenReady().then(() => {
   const dataDir = resolveDataDir();
   logger = new AppLogger(dataDir, true);
   db = new WorkspaceDatabase(dataDir);
@@ -801,7 +803,8 @@ app.whenReady().then(() => {
   screen.on('display-added', () => {
     void automationEngine.handleDisplayConnected();
   });
-});
+  });
+}
 
 app.on('window-all-closed', () => {
   // Stay alive in System Tray if Background Mode is active
