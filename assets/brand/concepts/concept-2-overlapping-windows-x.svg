@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="tileBg" cx="28%" cy="18%" r="86%">
+      <stop offset="0%" stop-color="#161E34"/>
+      <stop offset="56%" stop-color="#0B101E"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </radialGradient>
+    <linearGradient id="primaryStroke" x1="110" y1="104" x2="404" y2="408" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B74F5"/>
+      <stop offset="55%" stop-color="#6A63E9"/>
+      <stop offset="100%" stop-color="#9560F0"/>
+    </linearGradient>
+    <linearGradient id="chromeBlade" x1="140" y1="112" x2="372" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="windowGlass" x1="92" y1="100" x2="310" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A63E9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9560F0" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <!-- Obsidian Squircle Housing -->
+  <rect width="512" height="512" rx="116" fill="url(#tileBg)"/>
+  <rect x="4" y="4" width="504" height="504" rx="112" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="5"/>
+  <!-- Subtle Layered Workspace Frame (Back Pane) -->
+  <rect x="108" y="108" width="212" height="212" rx="34" fill="url(#windowGlass)" stroke="#6A63E9" stroke-opacity="0.55" stroke-width="10"/>
+  <!-- Subtle Layered Workspace Frame (Front Offset Pane) -->
+  <rect x="192" y="192" width="212" height="212" rx="34" fill="#0D1321" fill-opacity="0.72" stroke="#9560F0" stroke-opacity="0.65" stroke-width="10"/>
+  <!-- Kinetic Architectural X Nexus uniting both workspace panes -->
+  <path d="M148 148L364 364" stroke="url(#chromeBlade)" stroke-width="54" stroke-linecap="round"/>
+  <path d="M364 148L148 364" stroke="url(#primaryStroke)" stroke-width="54" stroke-linecap="round"/>
+  <!-- Crisp Central Specular Nexus -->
+  <circle cx="256" cy="256" r="22" fill="#F8FAFC"/>
+</svg>

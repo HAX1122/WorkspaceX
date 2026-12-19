@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <radialGradient id="spGlow" cx="50%" cy="38%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060607" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spTile" cx="28%" cy="20%" r="86%">
+      <stop offset="0%" stop-color="#1C1C22"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </radialGradient>
+    <linearGradient id="spChrome" x1="40" y1="40" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#8A8A93"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="28" fill="#060607"/>
+  <rect width="640" height="420" rx="28" fill="url(#spGlow)"/>
+  <g transform="translate(242, 74)">
+    <rect width="156" height="156" rx="38" fill="url(#spTile)"/>
+    <rect x="1.5" y="1.5" width="153" height="153" rx="36.5" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+    <rect x="30" y="30" width="66" height="66" rx="12" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="4"/>
+    <rect x="60" y="60" width="66" height="66" rx="12" fill="#111114" fill-opacity="0.8" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4"/>
+    <path d="M44 44L112 112" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>
+    <path d="M112 44L44 112" stroke="url(#spChrome)" stroke-width="19" stroke-linecap="round"/>
+    <circle cx="78" cy="78" r="7.5" fill="#060607" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+  <text x="320" y="290" text-anchor="middle" fill="#F5F5F3" font-family="IBM Plex Sans Arabic, Segoe UI, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">Workspace<tspan fill="#A1A1AA">X</tspan></text>
+  <text x="320" y="328" text-anchor="middle" fill="#8A8A93" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="500" letter-spacing="2.2">YOUR SPACE. YOUR FLOW.</text>
+</svg>

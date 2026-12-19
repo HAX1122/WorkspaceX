@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-electron/
+release/
+resources/WorkspaceX.NativeHelper.exe
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+coverage/
