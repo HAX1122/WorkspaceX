@@ -497,6 +497,33 @@ function registerIpcHandlers(): void {
   ipcMain.handle('launcher:launch', (_e, workspaceId: string, source: TriggerSource = 'manual') =>
     handleLaunchWorkspace(workspaceId, source)
   );
+  ipcMain.handle('launcher:launch-app', async (_e, target: string, argsStr = '') => {
+    const { spawn } = await import('node:child_process');
+    if (target.toLowerCase().startsWith('uwp://')) {
+      const appId = target.slice('uwp://'.length).trim();
+      if (!appId || /[&|<>^"`]/.test(appId)) return { ok: false };
+      const child = spawn('explorer.exe', [`shell:AppsFolder\\${appId}`], {
+        detached: true,
+        stdio: 'ignore',
+      });
+      child.unref();
+      return { ok: true };
+    }
+    if (!fs.existsSync(target)) return { ok: false };
+    const args = argsStr
+      ? argsStr.match(/(?:[^\s"]+|"[^"]*")+/g)?.map((s: string) => s.replace(/^"|"$/g, '')) ?? []
+      : [];
+    const child = spawn(target, args, {
+      detached: true,
+      stdio: 'ignore',
+      cwd: path.dirname(target),
+    });
+    child.unref();
+    return { ok: true };
+  });
+  ipcMain.handle('launcher:navigate-main', (_e, targetRoute: string) => {
+    ensureMainWindowVisible(targetRoute);
+  });
   ipcMain.handle('launcher:active-session', () => launcher.getActiveSession());
   ipcMain.handle('launcher:smart-close', (_e, selectedPids?: number[]) =>
     launcher.smartCloseActiveSession(selectedPids)

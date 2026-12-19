@@ -486,6 +486,55 @@ namespace WorkspaceXNativeHelper
                 }
             }
 
+            // Also discover Microsoft Store (UWP / MSIX) apps via PowerShell Get-StartApps
+            try
+            {
+                var psi = new ProcessStartInfo(
+                    "powershell.exe",
+                    "-NoProfile -NonInteractive -Command \"Get-StartApps | Where-Object { $_.AppID -like '*!*' } | Select-Object Name, AppID | ConvertTo-Json -Compress\""
+                )
+                {
+                    RedirectStandardOutput = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    StandardOutputEncoding = Encoding.UTF8
+                };
+                using (var p = Process.Start(psi))
+                {
+                    string jsonOut = p.StandardOutput.ReadToEnd();
+                    p.WaitForExit(5000);
+                    if (!string.IsNullOrWhiteSpace(jsonOut))
+                    {
+                        var parsed = Json.DeserializeObject(jsonOut);
+                        var items = (parsed as object[]) ?? new[] { parsed };
+                        int uwpCount = 0;
+                        foreach (var obj in items)
+                        {
+                            var dict = obj as Dictionary<string, object>;
+                            if (dict == null) continue;
+                            string uName = dict.ContainsKey("Name") && dict["Name"] != null ? dict["Name"].ToString().Trim() : "";
+                            string appId = dict.ContainsKey("AppID") && dict["AppID"] != null ? dict["AppID"].ToString().Trim() : "";
+                            if (string.IsNullOrEmpty(uName) || string.IsNullOrEmpty(appId)) continue;
+                            string uwpTarget = "uwp://" + appId;
+                            if (seen.Contains(uwpTarget.ToLowerInvariant()) || seen.Contains(uName.ToLowerInvariant())) continue;
+                            seen.Add(uwpTarget.ToLowerInvariant());
+                            seen.Add(uName.ToLowerInvariant());
+                            apps.Add(new
+                            {
+                                name = uName,
+                                target = uwpTarget,
+                                arguments = "",
+                                source = "uwp_store",
+                                iconDataUrl = (string)null
+                            });
+                            uwpCount++;
+                            if (uwpCount >= 90) break;
+                        }
+                    }
+                }
+            }
+            catch { }
+
             apps.Sort((a, b) => string.Compare(((dynamic)a).name, ((dynamic)b).name, StringComparison.OrdinalIgnoreCase));
             return apps;
         }

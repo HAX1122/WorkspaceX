@@ -115,8 +115,8 @@ Get-FileHash -LiteralPath .\WorkspaceX-Portable-2.0.0.exe -Algorithm SHA256
 ```
 
 ```text
-WorkspaceX-Setup-2.0.0.exe    : 80a27ca9884a9b31e16330050e6391e32a344aa3a51b561890b05b9ad4a89214 (177.15 MiB)
-WorkspaceX-Portable-2.0.0.exe : 7b9f27342516f89047eb8f638a18c9909f2d11852b72543ac4af06f2ccff83b2 (176.91 MiB)
+WorkspaceX-Setup-2.0.0.exe    : 42eeb028a415e5bda0e8ef0a46c272450dcca03f0051d996431eb09ae5843341 (177.18 MiB)
+WorkspaceX-Portable-2.0.0.exe : 911818777a4db94e12bbc1163bced893c1ac5a4766bfc048f9f220a9d35d3873 (176.95 MiB)
 ```
 
 ---

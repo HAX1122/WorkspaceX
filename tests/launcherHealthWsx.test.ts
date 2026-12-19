@@ -113,6 +113,58 @@ describe('Health Check, .wsx Sharing Security, Logger Redaction & Semver', () =>
     expect(content).not.toContain('mySecret');
   });
 
+  it('validates Microsoft Store UWP/MSIX targets in Health Check and .wsx inspection', () => {
+    const dir = makeTempDir();
+    const db = new WorkspaceDatabase(dir);
+    const logger = new AppLogger(dir, true);
+    const launcher = new WorkspaceLauncher(
+      db,
+      new NativeHelperBridge('nonexistent.exe'),
+      { openExternal: async () => {}, openPath: async () => '' },
+      () => [],
+      logger
+    );
+
+    const ws = db.saveWorkspace({
+      name: 'Store Apps WS',
+      items: [
+        {
+          id: '',
+          workspaceId: '',
+          type: 'app',
+          name: 'Calculator',
+          target: 'uwp://Microsoft.WindowsCalculator_8wekyb3d8bbwe!App',
+          orderIndex: 0,
+          delayMs: 100,
+          enabled: true,
+        },
+        {
+          id: '',
+          workspaceId: '',
+          type: 'app',
+          name: 'Malformed UWP',
+          target: 'uwp://broken-no-bang',
+          orderIndex: 1,
+          delayMs: 100,
+          enabled: true,
+        },
+      ],
+    });
+
+    const issues = launcher.runHealthCheck(db.listWorkspaces());
+    expect(issues.some((i) => i.itemName === 'Calculator')).toBe(false);
+    expect(issues.some((i) => i.itemName === 'Malformed UWP')).toBe(true);
+
+    const bundle = launcher.buildWsxExport(ws);
+    const wsxPath = path.join(dir, 'store.wsx');
+    fs.writeFileSync(wsxPath, JSON.stringify(bundle), 'utf8');
+    const preview = launcher.inspectWsxFile(wsxPath);
+    expect(preview.valid).toBe(true);
+    expect(preview.warnings).toHaveLength(0);
+
+    db.close();
+  });
+
   it('compares semantic versions accurately', () => {
     expect(compareSemver('2.0.0', '1.0.0')).toBeGreaterThan(0);
     expect(compareSemver('v2.1.0', '2.0.9')).toBeGreaterThan(0);

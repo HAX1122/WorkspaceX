@@ -182,7 +182,38 @@ export class WorkspaceLauncher {
         };
       }
 
-      // Application launch
+      // Microsoft Store (UWP / MSIX) application launch via explorer shell:AppsFolder
+      if (item.target.toLowerCase().startsWith('uwp://')) {
+        const appId = item.target.slice('uwp://'.length).trim();
+        if (!appId || /[&|<>^"`]/.test(appId)) {
+          return {
+            itemId: item.id,
+            name: item.name,
+            type: item.type,
+            target: item.target,
+            status: 'failed',
+            message: 'Invalid Microsoft Store AppID',
+            durationMs: Date.now() - t0,
+          };
+        }
+        const child = spawn('explorer.exe', [`shell:AppsFolder\\${appId}`], {
+          detached: true,
+          stdio: 'ignore',
+          windowsHide: false,
+        });
+        child.unref();
+        return {
+          itemId: item.id,
+          name: item.name,
+          type: item.type,
+          target: item.target,
+          status: 'launched',
+          pid: child.pid,
+          durationMs: Date.now() - t0,
+        };
+      }
+
+      // Standard Win32 Application launch
       if (!fs.existsSync(item.target)) {
         return {
           itemId: item.id,
@@ -375,6 +406,21 @@ export class WorkspaceLauncher {
               suggestedFix: 'Update the URL to start with https:// or http://.',
             });
           }
+        } else if (item.type === 'app' && item.target.toLowerCase().startsWith('uwp://')) {
+          const appId = item.target.slice('uwp://'.length).trim();
+          if (!appId || !appId.includes('!')) {
+            issues.push({
+              id: `uwp-${ws.id}-${item.id}`,
+              workspaceId: ws.id,
+              workspaceName: ws.name,
+              itemId: item.id,
+              itemName: item.name,
+              severity: 'warning',
+              code: 'missing_app',
+              detail: `Invalid Store AppID: ${item.target}`,
+              suggestedFix: 'Re-select this Microsoft Store app from Installed Apps.',
+            });
+          }
         } else {
           if (!fs.existsSync(item.target)) {
             const code =
@@ -485,6 +531,8 @@ export class WorkspaceLauncher {
           } catch {
             warnings.push(`Malformed URL in "${item.name}": ${item.target}`);
           }
+        } else if (item.type === 'app' && item.target.toLowerCase().startsWith('uwp://')) {
+          // Valid Microsoft Store AppUserModelID target; skip local file check
         } else {
           const ext = path.extname(item.target).toLowerCase();
           if (DANGEROUS_EXTENSIONS.has(ext)) {

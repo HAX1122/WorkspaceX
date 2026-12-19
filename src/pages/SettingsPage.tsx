@@ -23,11 +23,12 @@ import type { AppSettings, BackupEntry, UpdateCheckResult } from '@shared/types'
 import { useApp } from '@/context/AppContext';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { Badge, Button, Card, SectionHeader, Toggle } from '@/components/ui';
+import { HotkeyRecorder } from '@/components/HotkeyRecorder';
 
 type SectionKey = keyof AppSettings | 'about';
 
 export function SettingsPage() {
-  const { settings, updateSettings, resetSettingsSection, setRoute, t, isRtl, pushToast, refreshAll } = useApp();
+  const { settings, workspaces, updateSettings, resetSettingsSection, setRoute, t, isRtl, pushToast, refreshAll } = useApp();
   const [activeSection, setActiveSection] = useState<SectionKey>('general');
   const [search, setSearch] = useState('');
   const [backups, setBackups] = useState<BackupEntry[]>([]);
@@ -441,14 +442,21 @@ export function SettingsPage() {
                   key={key}
                   label={label}
                   control={
-                    <input
+                    <HotkeyRecorder
                       value={settings.shortcuts[key]}
-                      onChange={(e) =>
+                      onChange={(next) =>
                         void updateSettings({
-                          shortcuts: { ...settings.shortcuts, [key]: e.target.value },
+                          shortcuts: { ...settings.shortcuts, [key]: next },
                         })
                       }
-                      className="wx-input font-mono-tech w-52 px-3 py-1.5 text-xs"
+                      isRtl={isRtl}
+                      className="w-60"
+                      existingHotkeys={[
+                        ...workspaces.filter((w) => w.hotkey).map((w) => ({ hotkey: w.hotkey, owner: w.name })),
+                        ...(Object.entries(settings.shortcuts) as Array<[keyof AppSettings['shortcuts'], string]>)
+                          .filter(([k, v]) => k !== key && Boolean(v))
+                          .map(([k, v]) => ({ hotkey: v, owner: k })),
+                      ]}
                     />
                   }
                 />

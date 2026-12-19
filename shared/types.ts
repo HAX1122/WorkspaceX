@@ -191,7 +191,7 @@ export interface InstalledApp {
   name: string;
   target: string;
   arguments?: string;
-  source: 'start_menu' | 'registry';
+  source: 'start_menu' | 'registry' | 'uwp_store';
   iconDataUrl?: string | null;
 }
 

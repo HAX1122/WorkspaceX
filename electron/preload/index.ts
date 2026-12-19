@@ -42,6 +42,10 @@ const api = {
   // Launch, Active Session & Smart Close
   launchWorkspace: (workspaceId: string, source?: TriggerSource): Promise<LaunchLog | null> =>
     ipcRenderer.invoke('launcher:launch', workspaceId, source),
+  launchInstalledApp: (target: string, args?: string): Promise<{ ok: boolean }> =>
+    ipcRenderer.invoke('launcher:launch-app', target, args),
+  navigateMainTo: (route: string): Promise<void> =>
+    ipcRenderer.invoke('launcher:navigate-main', route),
   getActiveSession: (): Promise<ActiveSession | null> => ipcRenderer.invoke('launcher:active-session'),
   smartCloseSession: (selectedPids?: number[]): Promise<{ closed: number; skipped: number }> =>
     ipcRenderer.invoke('launcher:smart-close', selectedPids),

@@ -30,6 +30,7 @@ import { useApp } from '@/context/AppContext';
 import { WORKSPACE_COLORS, WORKSPACE_ICON_KEYS, WorkspaceIcon } from '@/lib/icons';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { Badge, Button, Card, Modal, SectionHeader, Toggle } from '@/components/ui';
+import { HotkeyRecorder } from '@/components/HotkeyRecorder';
 
 export function WorkspaceEditorPage() {
   const {
@@ -366,11 +367,21 @@ export function WorkspaceEditorPage() {
                 <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
                   {t.editor.hotkeyLabel}
                 </label>
-                <input
+                <HotkeyRecorder
                   value={hotkey}
-                  onChange={(e) => setHotkey(e.target.value)}
+                  onChange={setHotkey}
+                  isRtl={isRtl}
                   placeholder="Ctrl+Alt+1"
-                  className="wx-input font-mono-tech w-full px-3 py-2 text-xs"
+                  existingHotkeys={[
+                    ...workspaces
+                      .filter((w) => w.id !== existing?.id && w.hotkey)
+                      .map((w) => ({ hotkey: w.hotkey, owner: w.name })),
+                    { hotkey: settings.shortcuts.quickLauncher, owner: t.dashboard.quickLauncher },
+                    { hotkey: settings.shortcuts.captureSession, owner: t.dashboard.captureSession },
+                    { hotkey: settings.shortcuts.toggleVoiceMute, owner: 'Voice Mute' },
+                    { hotkey: settings.shortcuts.pushToTalk, owner: t.voice.modePtt },
+                    { hotkey: settings.shortcuts.toggleMiniMode, owner: t.dashboard.miniMode },
+                  ]}
                 />
               </div>
             </div>
@@ -779,8 +790,15 @@ export function WorkspaceEditorPage() {
                         <AppWindow className="w-4 h-4 text-[var(--primary)]" />
                       )}
                     </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold truncate">{app.name}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-semibold truncate">{app.name}</span>
+                        {app.source === 'uwp_store' && (
+                          <span className="text-[9px] font-mono-tech px-1.5 py-0.5 rounded bg-[var(--bg-active)] border border-[var(--border-default)] text-[var(--text-secondary)] shrink-0">
+                            Store
+                          </span>
+                        )}
+                      </div>
                       <div className="font-mono-tech text-[10px] text-[var(--text-muted)] truncate">
                         {app.target}
                       </div>
