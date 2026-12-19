@@ -35,6 +35,9 @@ export function normalizeVoiceText(input: string): string {
     [/(?<=^|\s)workspace(?=$|\s)/g, 'وركسبيس'],
     [/(?<=^|\s)شغل(?=$|\s)/g, 'افتح'],
     [/(?<=^|\s)ابدا(?=$|\s)/g, 'يلا'],
+    [/(?<=^|\s)الوو+(?=$|\s)/g, 'الو'],
+    [/(?<=^|\s)هلو(?=$|\s)/g, 'الو'],
+    [/(?<=^|\s)اهلو(?=$|\s)/g, 'الو'],
   ];
 
   // Strip punctuation BEFORE dialect mapping so trailing '!' doesn't break boundary matching
@@ -167,11 +170,18 @@ export function matchTranscriptToWorkspace(
   // Lower sensitivity (e.g. 0.40) means stricter matching (higher required threshold ~0.82)
   const threshold = Math.max(0.58, Math.min(0.88, 1.0 - options.sensitivity * 0.42));
 
+  // Strip optional leading trigger verb when comparing against workspace names ("افتح البرمجة" -> "البرمجة")
+  const strippedNormalized = normalized.replace(/^(افتح|شغل|open|launch|start)\s+/i, '').trim();
+
   let best: VoiceMatchResult = empty;
 
   for (const ws of workspaces) {
+    // 1. Explicit user-configured voice phrases (highest priority)
     for (const vp of ws.voicePhrases) {
-      const score = phraseSimilarity(normalized, vp.phrase);
+      const score = Math.max(
+        phraseSimilarity(normalized, vp.phrase),
+        strippedNormalized ? phraseSimilarity(strippedNormalized, vp.phrase) : 0
+      );
       if (score >= threshold && score > best.score) {
         best = {
           matched: true,
@@ -183,6 +193,24 @@ export function matchTranscriptToWorkspace(
           wakeWordMatched,
         };
       }
+    }
+
+    // 2. Direct workspace name match (allows saying the workspace name itself, e.g. "البرمجة" / "افتح الدراسة")
+    const nameThreshold = Math.min(0.9, threshold + 0.04);
+    const nameScore = Math.max(
+      phraseSimilarity(normalized, ws.name),
+      strippedNormalized ? phraseSimilarity(strippedNormalized, ws.name) : 0
+    );
+    if (nameScore >= nameThreshold && nameScore > best.score) {
+      best = {
+        matched: true,
+        workspaceId: ws.id,
+        workspaceName: ws.name,
+        phraseId: null,
+        phraseText: ws.name,
+        score: nameScore,
+        wakeWordMatched,
+      };
     }
   }
 

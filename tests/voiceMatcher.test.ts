@@ -76,6 +76,15 @@ describe('Offline Voice Phrase Matcher (Arabic, Saudi Dialect & English)', () =>
     });
     expect(m3.matched).toBe(true);
     expect(m3.workspaceId).toBe('ws-study');
+
+    // Also matches workspace name directly (with or without leading "افتح")
+    const m4 = matchTranscriptToWorkspace('افتح البرمجة', workspaces, {
+      mode: 'direct',
+      wakeWord: 'يا وورك سبيس',
+      sensitivity: 0.65,
+    });
+    expect(m4.matched).toBe(true);
+    expect(m4.workspaceId).toBe('ws-code');
   });
 
   it('enforces Wake Word Mode strictly', () => {

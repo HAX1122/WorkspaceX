@@ -279,13 +279,15 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
     } else {
       capturerRef.current.stop();
     }
-  }, [
-    windowMode,
-    voiceStatus.listening,
-    settings.voice.micDeviceId,
-    settings.voice.sensitivity,
-    settings.voice.mode,
-  ]);
+  }, [windowMode, voiceStatus.listening, settings.voice.micDeviceId]);
+
+  // Update sensitivity & mode dynamically WITHOUT restarting the active microphone stream
+  useEffect(() => {
+    capturerRef.current?.updateConfig({
+      sensitivity: settings.voice.sensitivity,
+      mode: settings.voice.mode,
+    });
+  }, [settings.voice.sensitivity, settings.voice.mode]);
 
   useEffect(() => {
     return () => {

@@ -71,13 +71,16 @@ export class LiveVoiceCapturer {
   private stream: MediaStream | null = null;
   private audioCtx: AudioContext | null = null;
   private processor: ScriptProcessorNode | null = null;
+  private silentGain: GainNode | null = null;
   private analyser: AnalyserNode | null = null;
   private rafId: number | null = null;
 
   private isSpeaking = false;
   private silenceFrames = 0;
+  private preRollChunks: Float32Array[] = [];
   private speechChunks: Float32Array[] = [];
   private speechSamplesCount = 0;
+  private noiseFloor = 0.004;
   private pttForceCapture = false;
 
   private active = false;
@@ -121,18 +124,26 @@ export class LiveVoiceCapturer {
       };
       this.stream = await navigator.mediaDevices.getUserMedia(constraints);
       this.audioCtx = new AudioContext();
+      if (this.audioCtx.state === 'suspended') {
+        await this.audioCtx.resume();
+      }
       const source = this.audioCtx.createMediaStreamSource(this.stream);
 
       this.analyser = this.audioCtx.createAnalyser();
       this.analyser.fftSize = 128;
       source.connect(this.analyser);
 
-      // ScriptProcessor works reliably in Electron Chromium without bundling extra Worklet files
+      // ScriptProcessor routed through a 0-gain sink keeps onaudioprocess active without speaker loopback
       this.processor = this.audioCtx.createScriptProcessor(2048, 1, 1);
+      this.silentGain = this.audioCtx.createGain();
+      this.silentGain.gain.value = 0;
       source.connect(this.processor);
-      this.processor.connect(this.audioCtx.destination);
+      this.processor.connect(this.silentGain);
+      this.silentGain.connect(this.audioCtx.destination);
 
       this.active = true;
+      this.preRollChunks = [];
+      this.noiseFloor = 0.004;
       this.onError(null);
 
       // Handle mic unplug / disconnect cleanly
@@ -150,17 +161,33 @@ export class LiveVoiceCapturer {
         for (let i = 0; i < input.length; i++) sum += input[i] * input[i];
         const rms = Math.sqrt(sum / input.length);
 
+        const copy = new Float32Array(input.length);
+        copy.set(input);
+
+        // Maintain ~250ms pre-roll ring buffer so the start of short words ("الو", "يلا") is never clipped
+        if (!this.isSpeaking) {
+          this.preRollChunks.push(copy);
+          if (this.preRollChunks.length > 6) this.preRollChunks.shift();
+        }
+
         // In push_to_talk mode, only buffer while PTT window is active
         if (this.mode === 'push_to_talk' && !this.pttForceCapture) {
           return;
         }
 
-        // Dynamic VAD threshold based on sensitivity (higher sensitivity = lower RMS trigger)
-        const vadThreshold = Math.max(0.012, 0.045 - this.sensitivity * 0.032);
-        const copy = new Float32Array(input.length);
-        copy.set(input);
+        // Adaptive VAD threshold (tracks room noise floor + user sensitivity)
+        const minFloor = Math.max(0.005, 0.022 - this.sensitivity * 0.017);
+        const noiseMultiplier = Math.max(1.8, 3.1 - this.sensitivity * 1.2);
+        const vadThreshold = Math.max(minFloor, Math.min(0.04, this.noiseFloor * noiseMultiplier));
 
         if (this.pttForceCapture || rms >= vadThreshold) {
+          if (!this.isSpeaking && this.preRollChunks.length > 0) {
+            for (const pre of this.preRollChunks) {
+              this.speechChunks.push(pre);
+              this.speechSamplesCount += pre.length;
+            }
+            this.preRollChunks = [];
+          }
           this.isSpeaking = true;
           this.silenceFrames = 0;
           this.speechChunks.push(copy);
@@ -173,10 +200,13 @@ export class LiveVoiceCapturer {
           this.speechChunks.push(copy);
           this.speechSamplesCount += copy.length;
           this.silenceFrames += 1;
-          // ~550ms trailing silence closes the utterance
-          if (this.silenceFrames >= 12) {
+          // ~450ms trailing silence closes the utterance cleanly
+          if (this.silenceFrames >= 10) {
             this.flushUtterance();
           }
+        } else {
+          // Slowly adapt background noise floor during silence
+          this.noiseFloor = Math.min(0.02, this.noiseFloor * 0.96 + rms * 0.04);
         }
       };
 
@@ -199,8 +229,8 @@ export class LiveVoiceCapturer {
     this.isSpeaking = false;
     this.silenceFrames = 0;
 
-    // Ignore clicks/pops shorter than 350ms
-    if (total < sampleRate * 0.35) return;
+    // Ignore tiny clicks/pops shorter than 200ms (allow short single-word commands like "الو")
+    if (total < sampleRate * 0.2) return;
 
     const merged = new Float32Array(total);
     let offset = 0;
@@ -245,6 +275,7 @@ export class LiveVoiceCapturer {
     }
     try {
       this.processor?.disconnect();
+      this.silentGain?.disconnect();
       this.analyser?.disconnect();
       this.stream?.getTracks().forEach((t) => t.stop());
       if (this.audioCtx && this.audioCtx.state !== 'closed') {
@@ -254,9 +285,11 @@ export class LiveVoiceCapturer {
       // ignore cleanup errors
     }
     this.processor = null;
+    this.silentGain = null;
     this.analyser = null;
     this.stream = null;
     this.audioCtx = null;
+    this.preRollChunks = [];
     this.speechChunks = [];
     this.speechSamplesCount = 0;
     this.isSpeaking = false;
@@ -278,13 +311,18 @@ export async function recordVoiceSampleFingerprint(
     stream = await navigator.mediaDevices.getUserMedia({
       audio:
         deviceId && deviceId !== 'default'
-          ? { deviceId: { exact: deviceId }, echoCancellation: true, noiseSuppression: true }
-          : { echoCancellation: true, noiseSuppression: true },
+          ? { deviceId: { exact: deviceId }, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          : { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       video: false,
     });
     ctx = new AudioContext();
+    if (ctx.state === 'suspended') {
+      await ctx.resume();
+    }
     const src = ctx.createMediaStreamSource(stream);
     const proc = ctx.createScriptProcessor(2048, 1, 1);
+    const zeroGain = ctx.createGain();
+    zeroGain.gain.value = 0;
     const chunks: Float32Array[] = [];
     let total = 0;
 
@@ -297,7 +335,8 @@ export async function recordVoiceSampleFingerprint(
     };
 
     src.connect(proc);
-    proc.connect(ctx.destination);
+    proc.connect(zeroGain);
+    zeroGain.connect(ctx.destination);
 
     await new Promise((r) => setTimeout(r, durationMs));
 

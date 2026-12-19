@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { matchAcousticFingerprint } from '../../shared/acousticMatcher';
+import { matchAcousticFingerprint, trimSilence } from '../../shared/acousticMatcher';
 import { matchTranscriptToWorkspace } from '../../shared/voiceMatcher';
 import { VoiceStatus } from '../../shared/types';
 import { WorkspaceDatabase } from './database';
@@ -207,6 +207,8 @@ export class OfflineVoiceService {
       method: 'whisper_offline' | 'acoustic_dtw';
     } | null = null;
     let transcript = '';
+    let acousticSummary = '';
+    let acousticBestScore = 0;
 
     // 1. Offline Acoustic MFCC+DTW matching (zero download, instant, Saudi dialect friendly!)
     if (
@@ -214,6 +216,14 @@ export class OfflineVoiceService {
       (settings.engine === 'hybrid' || settings.engine === 'acoustic_dtw')
     ) {
       const acoustic = matchAcousticFingerprint(payload.mfccFrames, workspaces, settings.sensitivity);
+      acousticBestScore = acoustic.bestCandidateScore;
+      if (acoustic.bestCandidatePhrase) {
+        const pct = Math.round(acoustic.bestCandidateScore * 100);
+        const reqPct = Math.round(acoustic.threshold * 100);
+        acousticSummary = acoustic.matched
+          ? `${acoustic.phraseText} (${pct}%)`
+          : `${acoustic.bestCandidatePhrase} (${pct}% / ${reqPct}%)`;
+      }
       if (acoustic.matched && acoustic.workspaceId && acoustic.workspaceName && acoustic.phraseText) {
         bestMatch = {
           workspaceId: acoustic.workspaceId,
@@ -225,7 +235,7 @@ export class OfflineVoiceService {
       }
     }
 
-    // 2. Offline Whisper Multilingual ONNX matching (handles typed Arabic & English phrases)
+    // 2. Offline Whisper Multilingual ONNX matching (handles typed Arabic & English phrases + workspace names)
     if (
       payload.pcm16k?.length &&
       (settings.engine === 'hybrid' || settings.engine === 'whisper_offline')
@@ -236,34 +246,60 @@ export class OfflineVoiceService {
 
       if (this.asrPipeline) {
         try {
-          const floatAudio = Float32Array.from(payload.pcm16k);
-          const result = await this.asrPipeline(floatAudio, {
-            task: 'transcribe',
-            return_timestamps: false,
-          });
-          transcript = (result?.text || '').trim();
-          this.lastTranscript = transcript;
+          const rawAudio = Float32Array.from(payload.pcm16k);
+          const trimmed = trimSilence(rawAudio, 0.012);
+          // Skip Whisper inference if trimmed speech is too short (<150ms)
+          if (trimmed.length >= 2400) {
+            // Pad with 120ms silence on each side so Whisper's Mel spectrogram frames cleanly
+            const pad = 1920;
+            const padded = new Float32Array(trimmed.length + pad * 2);
+            padded.set(trimmed, pad);
 
-          if (transcript) {
-            const textMatch = matchTranscriptToWorkspace(transcript, workspaces, {
-              mode: payload.testOnly ? 'direct' : settings.mode,
-              wakeWord: settings.wakeWord,
-              sensitivity: settings.sensitivity,
+            // Hint Arabic to whisper-tiny when app or any configured phrase/workspace uses Arabic
+            const hasArabicTarget =
+              this.db.getSettings().general.language === 'ar' ||
+              workspaces.some(
+                (w) =>
+                  /[\u0600-\u06FF]/.test(w.name) ||
+                  w.voicePhrases.some((p) => /[\u0600-\u06FF]/.test(p.phrase))
+              );
+
+            const result = await this.asrPipeline(padded, {
+              ...(hasArabicTarget ? { language: 'arabic' } : {}),
+              task: 'transcribe',
+              return_timestamps: false,
             });
-            if (
-              textMatch.matched &&
-              textMatch.workspaceId &&
-              textMatch.workspaceName &&
-              textMatch.phraseText &&
-              (!bestMatch || textMatch.score >= bestMatch.score)
-            ) {
-              bestMatch = {
-                workspaceId: textMatch.workspaceId,
-                workspaceName: textMatch.workspaceName,
-                phrase: textMatch.phraseText,
-                score: textMatch.score,
-                method: 'whisper_offline',
-              };
+            const rawText = (result?.text || '').trim();
+            // Ignore known Whisper blank/YouTube-outro hallucinations
+            const isHallucination =
+              !rawText ||
+              /^(\[.*\]|\(.*\)|thank you\.?|thanks for watching\.?|اشترك في القناة|شكرا للمشاهدة|ترجمة نانسي قنقر)$/i.test(
+                rawText
+              );
+            transcript = isHallucination ? '' : rawText;
+
+            if (transcript) {
+              this.lastTranscript = transcript;
+              const textMatch = matchTranscriptToWorkspace(transcript, workspaces, {
+                mode: payload.testOnly ? 'direct' : settings.mode,
+                wakeWord: settings.wakeWord,
+                sensitivity: settings.sensitivity,
+              });
+              if (
+                textMatch.matched &&
+                textMatch.workspaceId &&
+                textMatch.workspaceName &&
+                textMatch.phraseText &&
+                (!bestMatch || textMatch.score >= bestMatch.score)
+              ) {
+                bestMatch = {
+                  workspaceId: textMatch.workspaceId,
+                  workspaceName: textMatch.workspaceName,
+                  phrase: textMatch.phraseText,
+                  score: textMatch.score,
+                  method: 'whisper_offline',
+                };
+              }
             }
           }
         } catch (err) {
@@ -272,15 +308,29 @@ export class OfflineVoiceService {
       }
     }
 
+    if (!transcript && acousticSummary) {
+      this.lastTranscript = acousticSummary;
+    }
+
+    this.logger.info('Voice', 'Processed utterance', {
+      engine: settings.engine,
+      frames: payload.mfccFrames?.length ?? 0,
+      matched: Boolean(bestMatch),
+      method: bestMatch?.method ?? 'none',
+      score: bestMatch ? Number(bestMatch.score.toFixed(2)) : 0,
+      acoustic: acousticSummary || undefined,
+      hasTranscript: Boolean(transcript),
+    });
+
     if (!bestMatch) {
       this.emitStatus();
       return {
-        transcript,
+        transcript: transcript || acousticSummary,
         matched: false,
         workspaceId: null,
         workspaceName: null,
         phrase: null,
-        score: 0,
+        score: acousticBestScore,
         method: 'none',
       };
     }

@@ -9,6 +9,7 @@ import {
   Notification,
   powerMonitor,
   screen,
+  session,
   shell,
   Tray,
 } from 'electron';
@@ -52,6 +53,10 @@ function resolveBrandPath(fileName: string): string {
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.exit(0);
+} else {
+  // Keep Web Audio live voice capture responsive even when minimized/hidden in Windows System Tray
+  app.commandLine.appendSwitch('disable-renderer-backgrounding');
+  app.commandLine.appendSwitch('disable-background-timer-throttling');
 }
 
 let mainWindow: BrowserWindow | null = null;
@@ -126,6 +131,7 @@ function createMainWindow(): BrowserWindow {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
+      backgroundThrottling: false,
     },
   });
 
@@ -197,6 +203,7 @@ function toggleQuickLauncher(): void {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
+      backgroundThrottling: false,
     },
   });
 
@@ -240,6 +247,7 @@ function toggleMiniMode(): void {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
+      backgroundThrottling: false,
     },
   });
 
@@ -785,6 +793,18 @@ if (gotLock) {
   });
 
   app.whenReady().then(() => {
+  // Explicitly allow local microphone capture for the app renderer when the user enables Voice Launch
+  session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {
+    if (permission === 'media' || permission === 'notifications') {
+      callback(true);
+      return;
+    }
+    callback(false);
+  });
+  session.defaultSession.setPermissionCheckHandler((_webContents, permission) => {
+    return permission === 'media' || permission === 'notifications';
+  });
+
   const dataDir = resolveDataDir();
   logger = new AppLogger(dataDir, true);
   db = new WorkspaceDatabase(dataDir);
