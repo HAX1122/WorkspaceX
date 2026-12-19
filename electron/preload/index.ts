@@ -112,6 +112,10 @@ const api = {
     shortcutConflicts: string[];
   }> => ipcRenderer.invoke('system:info'),
   readLogs: (): Promise<string> => ipcRenderer.invoke('system:logs'),
+  generateDiagnosticReport: (userNote?: string): Promise<string> =>
+    ipcRenderer.invoke('diagnostics:generate', userNote),
+  saveDiagnosticReport: (userNote?: string): Promise<{ ok: boolean; filePath?: string }> =>
+    ipcRenderer.invoke('diagnostics:save', userNote),
   quitApp: (): Promise<void> => ipcRenderer.invoke('app:quit'),
 
   // Event Subscriptions (returns unsubscribe fn)

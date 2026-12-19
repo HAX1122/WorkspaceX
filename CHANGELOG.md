@@ -41,7 +41,7 @@ All notable changes to **WorkspaceX** are documented in this file.
 
 ### Architecture, Stability & Packaging
 - Crash-safe SQLite storage in WAL mode (`%LOCALAPPDATA%\WorkspaceX\workspacex.db`) with automatic pre-upgrade backup and seamless v1 database migration.
-- Centralized privacy-redacting structured logger.
+- Centralized privacy-redacting structured logger and **One-Click Privacy-Safe Diagnostic Report** (`.md` export & clipboard copy in Settings → Privacy & Security and About).
 - Compiled 64-bit native Windows helper (`WorkspaceX.NativeHelper.exe`, ~28 KB) supporting Per-Monitor DPI-Aware v2 window APIs, icon extraction, Start Menu app discovery, Wi-Fi SSID detection, and Windows DPAPI.
 - Bilingual Windows x64 NSIS Installer (`WorkspaceX-Setup-2.0.0.exe`) + Portable build (`WorkspaceX-Portable-2.0.0.exe`).
 

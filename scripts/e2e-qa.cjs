@@ -156,13 +156,15 @@ app.whenReady().then(async () => {
     const restored = await win.webContents.executeJavaScript(`window.workspacex.restoreBackup(${JSON.stringify(bk.fullPath)})`);
     assert('SQLite Backup integrity check & restore passed', restored.ok === true);
 
-    // 12. Test Native Win32 Calls via IPC (Monitors, Open Windows, Installed Apps)
+    // 12. Test Native Win32 Calls & Diagnostic Report via IPC
     const monitors = await win.webContents.executeJavaScript('window.workspacex.getMonitors()');
     const openWins = await win.webContents.executeJavaScript('window.workspacex.captureOpenWindows()');
     const sysInfo = await win.webContents.executeJavaScript('window.workspacex.getSystemInfo()');
+    const diagMd = await win.webContents.executeJavaScript(`window.workspacex.generateDiagnosticReport('E2E test note')`);
     assert('Native monitors detected via IPC', monitors.length >= 1);
     assert('Native open windows captured via IPC', Array.isArray(openWins));
     assert('System info & startup telemetry reported', sysInfo.version === '2.0.0' && sysInfo.memoryMB > 0);
+    assert('Diagnostic Report generated via IPC', diagMd.includes('# WorkspaceX Diagnostic Report') && diagMd.includes('E2E test note'));
 
     // 13. Walk ALL 12 UI routes and verify zero crashes & non-empty rendered DOM
     const routes = ['dashboard', 'workspaces', 'editor', 'templates', 'voice', 'capture', 'layout', 'focus', 'automation', 'insights', 'settings', 'about'];

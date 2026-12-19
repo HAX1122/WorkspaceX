@@ -39,6 +39,7 @@ A modern Windows desktop workspace orchestrator with one-click launching, multi-
 - **الالتقاط الذكي ومصمم تخطيط النوافذ:** التقاط النوافذ المفتوحة وتوزيعها بالسحب والإفلات على شاشات متعددة بدعم Per-Monitor DPI.
 - **وضع التركيز والأتمتة الذكية:** مؤقت Pomodoro ومؤقت مخصص، ومحرر أتمتة `When → Conditions → Actions` (الوقت، الشاشة الخارجية، Wi-Fi، تسجيل الدخول).
 - **قوالب جاهزة ومشاركة آمنة (`.wsx`):** 8 قوالب قابلة للتعديل، تصدير واستيراد آمن مع فحص التحذيرات قبل الاستيراد، سجل إصدارات لكل مساحة مع استعادة بنقرة واحدة، وفحص سلامة المساحات (Health Check) وإحصائيات استخدام محلية حقيقية.
+- **تقرير تشخيصي تلقائي بنقرة واحدة (Privacy-Safe Diagnostic Report):** حفظ أو نسخ تقرير أعطال `.md` منظّف تلقائيًا من المسارات الشخصية وكلمات المرور مباشرة من الإعدادات أو صفحة حول البرنامج لتسهيل الدعم الفني السريع.
 
 ### المتطلبات والتثبيت
 
@@ -73,6 +74,7 @@ WorkspaceX 2.0 is a ground-up redesign and engineering overhaul delivering a cal
 - **Smart Capture, Smart Launch & Smart Close:** Native Per-Monitor DPI-Aware Win32 helper (`WorkspaceX.NativeHelper.exe`) captures open windows, reuses already running apps instead of duplicating them, and gracefully closes only session-launched apps.
 - **Multi-Monitor Layout Designer, Focus Mode & Smart Automation:** Visual drag-and-drop monitor layout editor, Pomodoro/custom Focus Mode, and `When → Conditions → Actions` rules (Schedule, External Display, Wi-Fi SSID, Login).
 - **Templates, `.wsx` Safe Sharing, Version History, Health Check & Real Local Insights:** 8 editable blueprints, pre-import security inspection (no auto-launch), 1-click version rollback, broken path relocation, and authentic local SQLite analytics.
+- **One-Click Privacy-Safe Diagnostic Report:** Export or copy an automatically redacted `.md` troubleshooting bundle from Settings → Privacy & Security or About for instant issue diagnosis.
 
 ### Documentation
 
@@ -115,8 +117,8 @@ Get-FileHash -LiteralPath .\WorkspaceX-Portable-2.0.0.exe -Algorithm SHA256
 ```
 
 ```text
-WorkspaceX-Setup-2.0.0.exe    : 42eeb028a415e5bda0e8ef0a46c272450dcca03f0051d996431eb09ae5843341 (177.18 MiB)
-WorkspaceX-Portable-2.0.0.exe : 911818777a4db94e12bbc1163bced893c1ac5a4766bfc048f9f220a9d35d3873 (176.95 MiB)
+WorkspaceX-Setup-2.0.0.exe    : 80a5daccd81e61c59068d188ecdb0895ae24b7b0bc320d64554075008a1f291a (177.18 MiB)
+WorkspaceX-Portable-2.0.0.exe : 0e23bb308e3d87ddf03107250aa8a413aff73ffc0cf01286b096c5eb6c8ddb7b (176.95 MiB)
 ```
 
 ---

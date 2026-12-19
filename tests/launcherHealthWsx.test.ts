@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WorkspaceDatabase } from '../electron/main/database';
+import { buildDiagnosticReportMarkdown } from '../electron/main/diagnostics';
 import { WorkspaceLauncher } from '../electron/main/launcher';
 import { AppLogger } from '../electron/main/logger';
 import { NativeHelperBridge } from '../electron/main/nativeHelper';
@@ -161,6 +162,68 @@ describe('Health Check, .wsx Sharing Security, Logger Redaction & Semver', () =>
     const preview = launcher.inspectWsxFile(wsxPath);
     expect(preview.valid).toBe(true);
     expect(preview.warnings).toHaveLength(0);
+
+    db.close();
+  });
+
+  it('generates privacy-redacted diagnostic report containing topology, health & logs', () => {
+    const dir = makeTempDir();
+    const db = new WorkspaceDatabase(dir);
+    const logger = new AppLogger(dir, true);
+    const nativeHelper = new NativeHelperBridge('nonexistent.exe');
+    const launcher = new WorkspaceLauncher(
+      db,
+      nativeHelper,
+      { openExternal: async () => {}, openPath: async () => '' },
+      () => [],
+      logger
+    );
+
+    logger.error('TestScope', `Crash near ${os.homedir()}\\private.txt token=superSecret123`);
+    const report = buildDiagnosticReportMarkdown({
+      appVersion: '2.0.0',
+      startupMs: 240,
+      shortcutConflicts: ['Quick Launcher: Alt+Space'],
+      userNote: `Issue on ${os.homedir()}\\Desktop`,
+      db,
+      launcher,
+      logger,
+      nativeHelper,
+      monitors: [
+        {
+          index: 0,
+          id: '1',
+          label: 'Primary',
+          isPrimary: true,
+          bounds: { x: 0, y: 0, width: 2560, height: 1440 },
+          workArea: { x: 0, y: 0, width: 2560, height: 1400 },
+          scaleFactor: 1.25,
+        },
+      ],
+      voiceStatus: {
+        enabled: false,
+        listening: false,
+        pausedUntil: null,
+        pausedByLockScreen: false,
+        mode: 'direct',
+        engine: 'hybrid',
+        whisperModelReady: false,
+        whisperModelLoading: false,
+        whisperDownloadProgress: 0,
+        lastTranscript: '',
+        lastMatchedWorkspace: null,
+        micDeviceId: 'default',
+        error: null,
+      },
+    });
+
+    expect(report).toContain('# WorkspaceX Diagnostic Report');
+    expect(report).toContain('2560×1440');
+    expect(report).toContain('Scale 125%');
+    expect(report).toContain('Quick Launcher: Alt+Space');
+    expect(report).toContain('%USERPROFILE%');
+    expect(report).toContain('token=[REDACTED]');
+    expect(report).not.toContain('superSecret123');
 
     db.close();
   });

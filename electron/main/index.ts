@@ -24,6 +24,7 @@ import {
 } from '../../shared/types';
 import { AutomationEngine } from './automationEngine';
 import { WorkspaceDatabase } from './database';
+import { buildDiagnosticReportMarkdown } from './diagnostics';
 import { WorkspaceLauncher } from './launcher';
 import { AppLogger } from './logger';
 import { NativeHelperBridge, resolveNativeHelperPath } from './nativeHelper';
@@ -732,6 +733,49 @@ function registerIpcHandlers(): void {
   });
 
   ipcMain.handle('system:logs', () => logger.readRecentLogs(150));
+
+  ipcMain.handle('diagnostics:generate', (_e, userNote = '') =>
+    buildDiagnosticReportMarkdown({
+      appVersion: APP_VERSION,
+      startupMs: readyDurationMs,
+      shortcutConflicts,
+      userNote,
+      db,
+      launcher,
+      logger,
+      nativeHelper,
+      monitors: getMonitors(),
+      voiceStatus: voiceService.getStatus(),
+    })
+  );
+
+  ipcMain.handle('diagnostics:save', async (_e, userNote = '') => {
+    const markdown = buildDiagnosticReportMarkdown({
+      appVersion: APP_VERSION,
+      startupMs: readyDurationMs,
+      shortcutConflicts,
+      userNote,
+      db,
+      launcher,
+      logger,
+      nativeHelper,
+      monitors: getMonitors(),
+      voiceStatus: voiceService.getStatus(),
+    });
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    const result = await dialog.showSaveDialog(mainWindow!, {
+      defaultPath: `WorkspaceX-Diagnostic-${stamp}.md`,
+      filters: [
+        { name: 'Diagnostic Report (.md)', extensions: ['md'] },
+        { name: 'Text File (.txt)', extensions: ['txt'] },
+      ],
+    });
+    if (result.canceled || !result.filePath) return { ok: false };
+    fs.writeFileSync(result.filePath, markdown, 'utf8');
+    logger.info('Diagnostics', 'Saved diagnostic report');
+    return { ok: true, filePath: result.filePath };
+  });
+
   ipcMain.handle('app:quit', () => performFullQuit());
 }
 

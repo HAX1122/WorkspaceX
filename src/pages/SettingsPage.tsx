@@ -3,9 +3,11 @@ import {
   AlertTriangle,
   Archive,
   Bell,
+  Copy,
   Cpu,
   Download,
   ExternalLink,
+  FileWarning,
   Info,
   Keyboard,
   Layers,
@@ -36,6 +38,36 @@ export function SettingsPage() {
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [shortcutConflicts, setShortcutConflicts] = useState<string[]>([]);
   const [logs, setLogs] = useState('');
+  const [diagNote, setDiagNote] = useState('');
+  const [savingDiag, setSavingDiag] = useState(false);
+
+  const handleSaveDiagnostic = async () => {
+    if (!hasElectronBridge()) return;
+    setSavingDiag(true);
+    try {
+      const res = await getApi().saveDiagnosticReport(diagNote);
+      if (res.ok) {
+        pushToast(
+          isRtl ? 'تم حفظ التقرير التشخيصي بنجاح' : 'Diagnostic report saved',
+          res.filePath,
+          'success'
+        );
+      }
+    } finally {
+      setSavingDiag(false);
+    }
+  };
+
+  const handleCopyDiagnostic = async () => {
+    if (!hasElectronBridge()) return;
+    const md = await getApi().generateDiagnosticReport(diagNote);
+    await navigator.clipboard.writeText(md);
+    pushToast(
+      isRtl ? 'تم نسخ التقرير التشخيصي للحافظة' : 'Diagnostic report copied to clipboard',
+      isRtl ? 'يمكنك لصقه مباشرة للمطور أو في GitHub Issues.' : 'Ready to paste directly into GitHub Issues.',
+      'success'
+    );
+  };
 
   const sections: Array<{ id: SectionKey; label: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: 'general', label: t.settings.sections.general, icon: SettingsIcon },
@@ -578,6 +610,44 @@ export function SettingsPage() {
                   />
                 }
               />
+              {/* One-Click Privacy-Safe Diagnostic Report */}
+              <div className="p-4 rounded-2xl bg-[var(--bg-inset)] border border-[var(--border-strong)] space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <FileWarning className="w-4 h-4 text-[var(--text-primary)] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-sm font-bold text-[var(--text-primary)]">
+                      {isRtl ? 'تقرير تشخيصي تلقائي لحل المشاكل' : 'One-Click Diagnostic Report'}
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">
+                      {isRtl
+                        ? 'يجمع معلومات النظام والشاشات وفحص السلامة وآخر السجلات مع إخفاء المسارات الشخصية وأي بيانات حساسة تلقائيًا لإرساله للمطور.'
+                        : 'Collects system specs, monitor DPI topology, health checks, and redacted logs automatically (zero personal paths or secrets) to share with the developer.'}
+                    </p>
+                  </div>
+                </div>
+                <textarea
+                  rows={2}
+                  value={diagNote}
+                  onChange={(e) => setDiagNote(e.target.value)}
+                  placeholder={
+                    isRtl
+                      ? 'صف المشكلة باختصار (اختياري) — مثال: الشاشة الثانية لم تستعد موضع النافذة...'
+                      : 'Briefly describe the issue (optional) — e.g. second monitor window did not reposition...'
+                  }
+                  className="wx-input w-full px-3 py-2 text-xs resize-none"
+                />
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" disabled={savingDiag} onClick={() => void handleSaveDiagnostic()}>
+                    <Download className="w-3.5 h-3.5" />
+                    {isRtl ? 'حفظ تقرير تشخيصي (.md)' : 'Save Diagnostic Report (.md)'}
+                  </Button>
+                  <Button size="sm" variant="secondary" onClick={() => void handleCopyDiagnostic()}>
+                    <Copy className="w-3.5 h-3.5" />
+                    {isRtl ? 'نسخ التقرير للحافظة' : 'Copy Report'}
+                  </Button>
+                </div>
+              </div>
+
               <div className="flex flex-wrap gap-2 pt-3">
                 <Button
                   variant="secondary"

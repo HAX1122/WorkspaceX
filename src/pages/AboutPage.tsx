@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Bug, ExternalLink, FileText, Github, Globe, Lightbulb, ShieldCheck, Sparkles } from 'lucide-react';
+import { Bug, Download, ExternalLink, FileText, Github, Globe, Lightbulb, ShieldCheck, Sparkles } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { HatemEmblem, WorkspaceXMark } from '@/lib/icons';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { Badge, Button, Card } from '@/components/ui';
 
 export function AboutPage() {
-  const { t, isRtl } = useApp();
+  const { t, isRtl, pushToast } = useApp();
   const [sysInfo, setSysInfo] = useState<{
     version: string;
     dbPath: string;
@@ -48,6 +48,23 @@ export function AboutPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              onClick={async () => {
+                if (!hasElectronBridge()) return;
+                const res = await getApi().saveDiagnosticReport('');
+                if (res.ok) {
+                  pushToast(
+                    isRtl ? 'تم حفظ التقرير التشخيصي بنجاح' : 'Diagnostic report saved',
+                    res.filePath,
+                    'success'
+                  );
+                }
+              }}
+            >
+              <Download className="w-3.5 h-3.5" />
+              {isRtl ? 'حفظ تقرير تشخيصي' : 'Diagnostic Report'}
+            </Button>
             <Button
               variant="secondary"
               size="sm"

@@ -16,6 +16,7 @@
 - **العمل في الخلفية (Windows System Tray):** تصغير لشريط النظام، التشغيل مع Windows، منع تكرار النسخ، وتوقف تلقائي للميكروفون عند قفل الشاشة.
 - **المشغّل السريع (`Alt+Space`) والوضع المصغّر (`Mini Mode`).**
 - **التشغيل الذكي والإغلاق الذكي** مع مصمم تخطيط النوافذ متعدد الشاشات، ووضع التركيز (Pomodoro)، والأتمتة الذكية (`When → Conditions → Actions`)، و8 قوالب جاهزة، ومشاركة `.wsx` الآمنة، وسجل الإصدارات، وفحص سلامة المساحات.
+- **تقرير تشخيصي تلقائي بنقرة واحدة (Privacy-Safe Diagnostic Report):** احفظ أو انسخ تقرير أعطال `.md` محمي الخصوصية مباشرة من **الإعدادات → الخصوصية والأمان** أو **حول البرنامج** لإرساله للمطور وحل المشكلة فورًا.
 - **ترقية آمنة من v1.0.0:** نسخ احتياطي تلقائي قبل الترقية وترحيل مساحاتك السابقة دون فقدان البيانات.
 
 ### ملفات التحميل (Windows 10 / 11 x64)
@@ -35,6 +36,7 @@ We are excited to release **WorkspaceX 2.0.0**, a complete visual and architectu
 - **100% Offline Voice Launch:** Trigger any workspace using custom Arabic (Saudi dialect aware) or English phrases via Direct Launch, Wake Word, or Push-to-Talk — zero cloud uploads, microphone disabled by default, auto-paused on Lock Screen.
 - **Background Mode & System Tray:** Full tray menu, single-instance lock, optional auto-start & start minimized, Sleep/Hibernate recovery, and clean full shutdown.
 - **Productivity Suite:** Quick Launcher (`Alt+Space`), Always-on-Top Mini Mode, Smart Session Capture, Smart Launch & Smart Close, Multi-Monitor Layout Designer, Focus Mode (Pomodoro), Smart Automation (`When → Conditions → Actions`), 8 Editable Templates, `.wsx` Safe Sharing, Version History Rollback, Real Local Usage Insights, and Workspace Health Check.
+- **One-Click Privacy-Safe Diagnostic Report:** Save or copy an automatically redacted `.md` troubleshooting bundle (version, OS/monitors, health check, shortcut conflicts, redacted logs) from **Settings → Privacy & Security** or **About** for fast issue resolution.
 - **Safe v1 Upgrade Path:** Automatic pre-upgrade SQLite backup (`%LOCALAPPDATA%\WorkspaceX\backups`) and seamless v1 workspace migration.
 
 ### Downloads (Windows 10 / 11 x64)
@@ -43,8 +45,8 @@ We are excited to release **WorkspaceX 2.0.0**, a complete visual and architectu
 
 ### SHA-256 Checksums
 ```text
-WorkspaceX-Setup-2.0.0.exe    : 42eeb028a415e5bda0e8ef0a46c272450dcca03f0051d996431eb09ae5843341 (177.18 MiB)
-WorkspaceX-Portable-2.0.0.exe : 911818777a4db94e12bbc1163bced893c1ac5a4766bfc048f9f220a9d35d3873 (176.95 MiB)
+WorkspaceX-Setup-2.0.0.exe    : 80a5daccd81e61c59068d188ecdb0895ae24b7b0bc320d64554075008a1f291a (177.18 MiB)
+WorkspaceX-Portable-2.0.0.exe : 0e23bb308e3d87ddf03107250aa8a413aff73ffc0cf01286b096c5eb6c8ddb7b (176.95 MiB)
 ```
 
 ---
