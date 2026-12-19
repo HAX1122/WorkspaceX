@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="tileBg" cx="30%" cy="22%" r="82%">
+      <stop offset="0%" stop-color="#1A1A20"/>
+      <stop offset="58%" stop-color="#0A0A0D"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </radialGradient>
+    <linearGradient id="kineticRight" x1="250" y1="90" x2="430" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
+    </linearGradient>
+    <linearGradient id="kineticAccent" x1="245" y1="88" x2="325" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A1A1AA"/>
+      <stop offset="100%" stop-color="#52525B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#tileBg)"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="6"/>
+  <path d="M150 96H236L170 416H84L150 96Z" fill="#FFFFFF"/>
+  <path d="M342 96H428L362 416H276L342 96Z" fill="url(#kineticRight)"/>
+  <path d="M188 224H330L316 290H174L188 224Z" fill="#FFFFFF"/>
+  <path d="M261 96H316L302 154H247L261 96Z" fill="url(#kineticAccent)"/>
+</svg>

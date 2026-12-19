@@ -1,0 +1,123 @@
+{
+  "name": "workspacex",
+  "productName": "WorkspaceX",
+  "version": "2.0.0",
+  "description": "Your space. Your flow. — Modern Windows desktop workspace orchestrator with offline Voice Launch, multi-monitor layout restoration, and background automation.",
+  "author": {
+    "name": "Hatem Alharbi",
+    "url": "https://www.hatm.site"
+  },
+  "homepage": "https://github.com/HAX1122/WorkspaceX",
+  "license": "MIT",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "generate:brand": "node scripts/generate-brand-assets.mjs",
+    "build:native": "powershell -ExecutionPolicy Bypass -File scripts/build-native-helper.ps1",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run generate:brand && npm run build:native && npm run build:renderer && npm run build:electron",
+    "dev:renderer": "vite",
+    "dev": "npm run build:native && npm run build:electron && concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dist": "npm run build && electron-builder --win nsis portable --x64",
+    "dist:dir": "npm run build && electron-builder --win --dir --x64"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/tajawal": "^5.2.5",
+    "@huggingface/transformers": "^3.4.2",
+    "clsx": "^2.1.1",
+    "electron-updater": "^6.3.9",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.2",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "site.hatm.workspacex",
+    "productName": "WorkspaceX",
+    "copyright": "Copyright © 2026 Hatem Alharbi (hatm.site)",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "assets/brand/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/WorkspaceX.NativeHelper.exe",
+        "to": "WorkspaceX.NativeHelper.exe"
+      },
+      {
+        "from": "assets/brand",
+        "to": "brand"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "${productName}-${target}-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WorkspaceX",
+      "installerIcon": "build/installer-icon.ico",
+      "uninstallerIcon": "build/installer-icon.ico",
+      "installerHeaderIcon": "build/installer-icon.ico",
+      "installerLanguages": ["en_US", "ar_SA"],
+      "language": "1033",
+      "displayLanguageSelector": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "WorkspaceX-Setup-${version}.exe",
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "WorkspaceX-Portable-${version}.exe"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "HAX1122",
+      "repo": "WorkspaceX"
+    }
+  }
+}
