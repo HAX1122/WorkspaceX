@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ExternalLink, KeyRound, Layers, Sparkles } from 'lucide-react';
+import { Check, CheckCircle2, Copy, ExternalLink, KeyRound, Layers, Sparkles } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { Badge, Button, Modal } from './ui';
@@ -17,6 +17,13 @@ export function UpgradeLicenseModal() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [copiedDiscord, setCopiedDiscord] = useState(false);
+
+  const copyDiscord = () => {
+    void navigator.clipboard.writeText('h29');
+    setCopiedDiscord(true);
+    setTimeout(() => setCopiedDiscord(false), 2200);
+  };
 
   const openPurchaseLink = () => {
     if (hasElectronBridge()) {
@@ -118,8 +125,8 @@ export function UpgradeLicenseModal() {
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 {isRtl
-                  ? `كل مساحة عمل إضافية بـ ${licenseStatus.pricePerSlotSar} ريال فقط (دفع لمرة واحدة — تعمل مدى الحياة بدون إنترنت). تواصل مع حاتم عبر الديسكورد لاستلام كود التفعيل فورًا.`
-                  : `Each extra workspace slot is ${licenseStatus.pricePerSlotSar} SAR (one-time payment, lifetime offline activation). Contact Hatem on Discord to receive your signed code instantly.`}
+                  ? `كل مساحة عمل إضافية بـ ${licenseStatus.pricePerSlotSar} ريال فقط (دفع لمرة واحدة — تعمل مدى الحياة بدون إنترنت). تواصل مع حاتم في الديسكورد على الحساب @h29 لاستلام كود التفعيل فورًا.`
+                  : `Each extra workspace slot is ${licenseStatus.pricePerSlotSar} SAR (one-time payment, lifetime offline activation). Message Hatem on Discord (@h29) to receive your signed code instantly.`}
               </p>
             </div>
             <span className="shrink-0 font-mono-tech text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--brand-primary)] text-[var(--text-on-brand)]">
@@ -127,10 +134,22 @@ export function UpgradeLicenseModal() {
             </span>
           </div>
 
-          <Button variant="secondary" className="w-full" onClick={openPurchaseLink}>
-            <ExternalLink className="w-3.5 h-3.5" />
-            {isRtl ? 'شراء مساحة إضافية عبر ديسكورد حاتم (hatm.site)' : 'Get Extra Slot via Hatem Discord (hatm.site)'}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="primary" className="flex-1" onClick={copyDiscord}>
+              {copiedDiscord ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedDiscord
+                ? isRtl
+                  ? 'تم نسخ @h29!'
+                  : 'Copied @h29!'
+                : isRtl
+                  ? 'نسخ حساب ديسكورد: @h29'
+                  : 'Copy Discord: @h29'}
+            </Button>
+            <Button variant="secondary" onClick={openPurchaseLink}>
+              <ExternalLink className="w-3.5 h-3.5" />
+              hatm.site
+            </Button>
+          </div>
         </div>
 
         {/* Offline Activation Code Form */}

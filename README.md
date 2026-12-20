@@ -39,7 +39,7 @@ A modern Windows desktop workspace orchestrator with one-click launching, multi-
 - **الالتقاط الذكي ومصمم تخطيط النوافذ:** التقاط النوافذ المفتوحة وتوزيعها بالسحب والإفلات على شاشات متعددة بدعم Per-Monitor DPI.
 - **وضع التركيز والأتمتة الذكية:** مؤقت Pomodoro ومؤقت مخصص، ومحرر أتمتة `When → Conditions → Actions` (الوقت، الشاشة الخارجية، Wi-Fi، تسجيل الدخول).
 - **قوالب جاهزة ومشاركة آمنة (`.wsx`):** 8 قوالب قابلة للتعديل، تصدير واستيراد آمن مع فحص التحذيرات قبل الاستيراد، سجل إصدارات لكل مساحة مع استعادة بنقرة واحدة، وفحص سلامة المساحات (Health Check) وإحصائيات استخدام محلية حقيقية.
-- **النسخة المجانية والمساحات الإضافية:** تشمل النسخة المجانية مساحتين عمل بكامل المميزات، ويمكنك فتح مساحات عمل إضافية مقابل **5 ريال لكل مساحة** عبر كود تفعيل مشفّر (Ed25519) يعمل مدى الحياة دون إنترنت من [hatm.site/projects/workspacex](https://www.hatm.site/projects/workspacex#upgrade).
+- **النسخة المجانية والمساحات الإضافية:** تشمل النسخة المجانية مساحتين عمل بكامل المميزات، ويمكنك فتح مساحات عمل إضافية مقابل **5 ريال لكل مساحة** عبر التواصل على ديسكورد **`@h29`** للحصول على كود تفعيل مشفّر (Ed25519) يعمل مدى الحياة دون إنترنت ([hatm.site/projects/workspacex](https://www.hatm.site/projects/workspacex#upgrade)).
 - **تقرير تشخيصي تلقائي بنقرة واحدة (Privacy-Safe Diagnostic Report):** حفظ أو نسخ تقرير أعطال `.md` منظّف تلقائيًا من المسارات الشخصية وكلمات المرور مباشرة من الإعدادات أو صفحة حول البرنامج لتسهيل الدعم الفني السريع.
 
 ### المتطلبات والتثبيت
@@ -75,7 +75,7 @@ WorkspaceX 2.0 is a ground-up redesign and engineering overhaul delivering a cal
 - **Smart Capture, Smart Launch & Smart Close:** Native Per-Monitor DPI-Aware Win32 helper (`WorkspaceX.NativeHelper.exe`) captures open windows, reuses already running apps instead of duplicating them, and gracefully closes only session-launched apps.
 - **Multi-Monitor Layout Designer, Focus Mode & Smart Automation:** Visual drag-and-drop monitor layout editor, Pomodoro/custom Focus Mode, and `When → Conditions → Actions` rules (Schedule, External Display, Wi-Fi SSID, Login).
 - **Templates, `.wsx` Safe Sharing, Version History, Health Check & Real Local Insights:** 8 editable blueprints, pre-import security inspection (no auto-launch), 1-click version rollback, broken path relocation, and authentic local SQLite analytics.
-- **Free Edition & Extra Workspace Slots:** Includes 2 full-featured workspaces for free; unlock additional lifetime offline workspace slots (5 SAR each via Discord) with Ed25519 signed keys from [hatm.site/projects/workspacex](https://www.hatm.site/projects/workspacex#upgrade).
+- **Free Edition & Extra Workspace Slots:** Includes 2 full-featured workspaces for free; unlock additional lifetime offline workspace slots (5 SAR each via Discord **`@h29`**) with Ed25519 signed keys ([hatm.site/projects/workspacex](https://www.hatm.site/projects/workspacex#upgrade)).
 - **One-Click Privacy-Safe Diagnostic Report:** Export or copy an automatically redacted `.md` troubleshooting bundle from Settings → Privacy & Security or About for instant issue diagnosis.
 
 ### Documentation
@@ -119,8 +119,8 @@ Get-FileHash -LiteralPath .\WorkspaceX-Portable-2.0.0.exe -Algorithm SHA256
 ```
 
 ```text
-WorkspaceX-Setup-2.0.0.exe    : f65738da2bc98703cc02f3b1adc1a4115cb90680d83128bf1740387d5af6f4e4 (177.19 MiB)
-WorkspaceX-Portable-2.0.0.exe : da9cde8509dc95a8e8c38ac4e22a70941cb12e221b6ddaf3abd0ad9d7a1c8fd5 (176.95 MiB)
+WorkspaceX-Setup-2.0.0.exe    : 1ff4a7663a606be6b45be8b2b882583637e84efa10c9ccd7d1748c6f10beef59 (177.19 MiB)
+WorkspaceX-Portable-2.0.0.exe : 2e5331df916e02e1d243a7b96bc7b6f21740857f4ba6f7c1db5711d7a3e38937 (176.95 MiB)
 ```
 
 ---
