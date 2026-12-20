@@ -93,9 +93,11 @@ app.whenReady().then(async () => {
     `);
     assert('Workspace CRUD create via IPC', Boolean(createdWs?.id) && createdWs.items.length === 2);
 
-    // 6. Test Voice Phrase matching via IPC (Saudi dialect variant "يالله نبرمج")
-    const voiceTest = await win.webContents.executeJavaScript(`window.workspacex.testVoiceText('يالله نبرمج')`);
-    assert('Voice IPC matches Saudi dialect ("يالله نبرمج" -> "البرمجة")', voiceTest.matched === true && voiceTest.workspaceId === createdWs.id, JSON.stringify(voiceTest));
+    // 6. Test Voice Phrase matching via IPC (Wake Word "ورك سبيس" + Saudi dialect variant "يالله نبرمج")
+    const voiceNoWake = await win.webContents.executeJavaScript(`window.workspacex.testVoiceText('يالله نبرمج')`);
+    assert('Voice IPC requires "ورك سبيس" wake word by default', voiceNoWake.matched === false, JSON.stringify(voiceNoWake));
+    const voiceTest = await win.webContents.executeJavaScript(`window.workspacex.testVoiceText('ورك سبيس يالله نبرمج')`);
+    assert('Voice IPC matches Wake Word + Saudi dialect ("ورك سبيس يالله نبرمج" -> "البرمجة")', voiceTest.matched === true && voiceTest.workspaceId === createdWs.id, JSON.stringify(voiceTest));
 
     // 7. Update workspace -> verify Version History & Rollback via IPC
     await win.webContents.executeJavaScript(`
@@ -118,6 +120,10 @@ app.whenReady().then(async () => {
     `);
     const issues = await win.webContents.executeJavaScript('window.workspacex.runHealthCheck()');
     assert('Health Check detects missing app via IPC', issues.some((i) => i.code === 'missing_app'));
+
+    // 8b. Verify 2-workspace free tier limit via IPC
+    const licStat = await win.webContents.executeJavaScript('window.workspacex.getLicenseStatus()');
+    assert('Free tier enforces 2-workspace limit via IPC', licStat.freeLimit === 2 && licStat.usedWorkspaces === 2 && licStat.canCreateMore === false, JSON.stringify(licStat));
 
     // 9. Test Automation CRUD via IPC
     const rule = await win.webContents.executeJavaScript(`

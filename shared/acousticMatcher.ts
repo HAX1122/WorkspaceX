@@ -295,11 +295,13 @@ export function matchAcousticFingerprint(
       for (const fp of vp.fingerprints as AcousticFingerprint[]) {
         if (!fp.frames?.length) continue;
         const score = dtwSimilarity(liveFrames, fp.frames);
+        // Short 1-word phrases (<24 frames) require slightly stricter match (+0.04) to prevent false triggers
+        const effectiveThreshold = fp.frames.length < 24 ? Math.min(0.78, threshold + 0.04) : threshold;
         if (score > best.bestCandidateScore) {
           best.bestCandidateScore = score;
           best.bestCandidatePhrase = vp.phrase;
         }
-        if (score >= threshold && score > best.score) {
+        if (score >= effectiveThreshold && score > best.score) {
           best = {
             ...best,
             matched: true,

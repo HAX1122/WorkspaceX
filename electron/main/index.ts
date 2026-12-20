@@ -784,6 +784,17 @@ function registerIpcHandlers(): void {
     return { ok: true, filePath: result.filePath };
   });
 
+  // Licensing & Extra Workspace Slots
+  ipcMain.handle('license:status', () => db.getLicenseStatus());
+  ipcMain.handle('license:redeem', (_e, code: string) => {
+    const res = db.redeemLicenseCode(code);
+    if (res.ok) {
+      logger.info('License', `Redeemed extra workspace slots (+${res.slots})`);
+      broadcast('event:workspaces-changed');
+    }
+    return res;
+  });
+
   ipcMain.handle('app:quit', () => performFullQuit());
 }
 

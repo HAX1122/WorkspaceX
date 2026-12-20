@@ -377,6 +377,28 @@ export interface UpdateCheckResult {
   error?: string;
 }
 
+export const FREE_WORKSPACE_LIMIT = 2;
+export const EXTRA_SLOT_PRICE_SAR = 5;
+
+export interface RedeemedLicenseEntry {
+  keyId: string;
+  codePreview: string;
+  slots: number;
+  redeemedAt: string;
+}
+
+export interface LicenseStatus {
+  freeLimit: number;
+  extraSlots: number;
+  totalLimit: number;
+  usedWorkspaces: number;
+  remainingSlots: number;
+  canCreateMore: boolean;
+  pricePerSlotSar: number;
+  discordPurchaseUrl: string;
+  redeemedKeys: RedeemedLicenseEntry[];
+}
+
 export const DEFAULT_FOCUS_CONFIG: FocusModeConfig = {
   enabled: false,
   mode: 'pomodoro',
@@ -409,9 +431,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   voice: {
     enabled: false,
     consentGranted: false,
-    mode: 'direct',
+    mode: 'wake_word',
     engine: 'hybrid',
-    wakeWord: 'يا وورك سبيس',
+    wakeWord: 'ورك سبيس',
     sensitivity: 0.62,
     cooldownMs: 3500,
     micDeviceId: 'default',

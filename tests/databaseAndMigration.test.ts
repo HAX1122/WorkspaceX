@@ -1,9 +1,11 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WorkspaceDatabase } from '../electron/main/database';
+import { signWorkspaceXLicenseCode, verifyWorkspaceXLicenseCode } from '../electron/main/license';
 
 const tempDirs: string[] = [];
 
@@ -187,6 +189,49 @@ describe('WorkspaceDatabase (SQLite WAL, CRUD, History, Backup & v1 Migration)',
     const goodRestore = db.restoreBackup(backup.fullPath);
     expect(goodRestore.ok).toBe(true);
     expect(db.listLaunchLogs()).toHaveLength(0);
+
+    db.close();
+  });
+
+  it('enforces 2-workspace free tier and unlocks extra slots via Ed25519 signed license codes', () => {
+    const dir = makeTempDir();
+    const db = new WorkspaceDatabase(dir);
+
+    const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+    const pubB64 = publicKey.export({ format: 'der', type: 'spki' }).toString('base64');
+    const privB64 = privateKey.export({ format: 'der', type: 'pkcs8' }).toString('base64');
+
+    // Free edition allows 2 workspaces
+    const ws1 = db.saveWorkspace({ name: 'WS 1', items: [] });
+    db.saveWorkspace({ name: 'WS 2', items: [] });
+
+    // Updating an existing workspace is always allowed even at limit
+    const updated = db.saveWorkspace({ ...ws1, name: 'WS 1 Updated' });
+    expect(updated.name).toBe('WS 1 Updated');
+
+    // Creating a 3rd workspace is blocked
+    expect(() => db.saveWorkspace({ name: 'WS 3', items: [] })).toThrow('WORKSPACE_LIMIT_REACHED');
+
+    // Tampered code is rejected
+    const signed = signWorkspaceXLicenseCode(2, privB64);
+    expect(verifyWorkspaceXLicenseCode(signed.code, pubB64).valid).toBe(true);
+    expect(verifyWorkspaceXLicenseCode(signed.code.replace('WSX2-02-', 'WSX2-99-'), pubB64).valid).toBe(false);
+
+    // Redeem valid +2 slots code
+    const redeemed = db.redeemLicenseCode(signed.code, pubB64);
+    expect(redeemed.ok).toBe(true);
+    expect(redeemed.slots).toBe(2);
+    expect(redeemed.status.totalLimit).toBe(4);
+
+    // Re-redeeming the same key is blocked
+    const dup = db.redeemLicenseCode(signed.code, pubB64);
+    expect(dup.ok).toBe(false);
+    expect(dup.error).toBe('ALREADY_REDEEMED');
+
+    // Check license status recalculates accurately using override key
+    const st = db.getLicenseStatus(pubB64);
+    expect(st.extraSlots).toBe(2);
+    expect(st.canCreateMore).toBe(true);
 
     db.close();
   });

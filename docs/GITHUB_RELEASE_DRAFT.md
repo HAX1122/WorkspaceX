@@ -12,7 +12,8 @@
 
 ### أبرز المستجدات
 - **هوية بصرية وشعار جديد بالكامل (`hatm.site` Obsidian Monochrome Chrome):** تصميم داكن وفاتح ومتوافق مع النظام، دعم كامل للعربية (RTL) والإنجليزية (LTR)، خطوط `IBM Plex Sans Arabic` و`JetBrains Mono` مدمجة للعمل دون إنترنت، وحركات `CursorGlow` و`SpotlightCard` و`Reveal`.
-- **التحكم الصوتي المحلي (Voice Launch — 100% Offline):** شغّل مساحاتك بعباراتك المخصصة بالعربية واللهجة السعودية والإنجليزية (Direct Launch / Wake Word / Push to Talk) مع موجة صوتية حية وحماية كاملة للخصوصية.
+- **التحكم الصوتي المحلي بكلمة التنبيه «ورك سبيس» (Voice Launch — 100% Offline):** شغّل مساحاتك بعباراتك المخصصة في نفس الجملة مثل «ورك سبيس يلا نبرمج» مع حماية ذكية ضد اللقط الخاطئ ودعم العربية واللهجة السعودية والإنجليزية.
+- **النسخة المجانية والمساحات الإضافية:** تشمل النسخة المجانية مساحتين عمل بكامل المميزات، مع إمكانية إضافة أي مساحة جديدة مقابل 5 ريال عبر كود تفعيل مشفر يعمل مدى الحياة دون إنترنت ([hatm.site/projects/workspacex](https://www.hatm.site/projects/workspacex#upgrade)).
 - **العمل في الخلفية (Windows System Tray):** تصغير لشريط النظام، التشغيل مع Windows، منع تكرار النسخ، وتوقف تلقائي للميكروفون عند قفل الشاشة.
 - **المشغّل السريع (`Alt+Space`) والوضع المصغّر (`Mini Mode`).**
 - **التشغيل الذكي والإغلاق الذكي** مع مصمم تخطيط النوافذ متعدد الشاشات، ووضع التركيز (Pomodoro)، والأتمتة الذكية (`When → Conditions → Actions`)، و8 قوالب جاهزة، ومشاركة `.wsx` الآمنة، وسجل الإصدارات، وفحص سلامة المساحات.
@@ -33,7 +34,8 @@ We are excited to release **WorkspaceX 2.0.0**, a complete visual and architectu
 
 ### Highlights
 - **Redesigned Visual Identity (`hatm.site` Obsidian Monochrome Chrome):** Dark, Light, and System themes, full RTL/LTR support, bundled `IBM Plex Sans Arabic` and `JetBrains Mono` fonts, `CursorGlow`, `SpotlightCard`, `Reveal` blur+lift animations, and a crisp new multi-resolution icon suite.
-- **100% Offline Voice Launch:** Trigger any workspace using custom Arabic (Saudi dialect aware) or English phrases via Direct Launch, Wake Word, or Push-to-Talk — zero cloud uploads, microphone disabled by default, auto-paused on Lock Screen.
+- **100% Offline Voice Launch with «ورك سبيس» Wake Word:** Trigger workspaces reliably with same-sentence wake word commands («ورك سبيس ...») and anti-false-positive protection, supporting Arabic (Saudi dialect aware) and English — zero cloud uploads, auto-paused on Lock Screen.
+- **Free Edition (2 Workspaces) + Offline Extra Slots:** Enjoy 2 full-featured workspaces free forever; unlock additional lifetime slots for 5 SAR each via signed offline keys at [hatm.site/projects/workspacex](https://www.hatm.site/projects/workspacex#upgrade).
 - **Background Mode & System Tray:** Full tray menu, single-instance lock, optional auto-start & start minimized, Sleep/Hibernate recovery, and clean full shutdown.
 - **Productivity Suite:** Quick Launcher (`Alt+Space`), Always-on-Top Mini Mode, Smart Session Capture, Smart Launch & Smart Close, Multi-Monitor Layout Designer, Focus Mode (Pomodoro), Smart Automation (`When → Conditions → Actions`), 8 Editable Templates, `.wsx` Safe Sharing, Version History Rollback, Real Local Usage Insights, and Workspace Health Check.
 - **One-Click Privacy-Safe Diagnostic Report:** Save or copy an automatically redacted `.md` troubleshooting bundle (version, OS/monitors, health check, shortcut conflicts, redacted logs) from **Settings → Privacy & Security** or **About** for fast issue resolution.
@@ -45,8 +47,8 @@ We are excited to release **WorkspaceX 2.0.0**, a complete visual and architectu
 
 ### SHA-256 Checksums
 ```text
-WorkspaceX-Setup-2.0.0.exe    : de6ebebf12aab4a3558db2623293a3ea2a9859801cefc2e0e2356903ee4e1007 (177.18 MiB)
-WorkspaceX-Portable-2.0.0.exe : 72eef29463b4fc8e04fd4f7005a5a3a21784d84fd3d5c9c8faea5ebcbbed0052 (176.95 MiB)
+WorkspaceX-Setup-2.0.0.exe    : f65738da2bc98703cc02f3b1adc1a4115cb90680d83128bf1740387d5af6f4e4 (177.19 MiB)
+WorkspaceX-Portable-2.0.0.exe : da9cde8509dc95a8e8c38ac4e22a70941cb12e221b6ddaf3abd0ad9d7a1c8fd5 (176.95 MiB)
 ```
 
 ---

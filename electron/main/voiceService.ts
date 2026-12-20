@@ -210,8 +210,11 @@ export class OfflineVoiceService {
     let acousticSummary = '';
     let acousticBestScore = 0;
 
-    // 1. Offline Acoustic MFCC+DTW matching (zero download, instant, Saudi dialect friendly!)
+    // 1. Offline Acoustic MFCC+DTW matching (ONLY in Direct / Push-to-Talk or Test mode;
+    //    in Wake Word mode we strictly require the wake word first via Whisper so casual words never misfire!)
+    const allowDirectAcoustic = payload.testOnly || settings.mode !== 'wake_word';
     if (
+      allowDirectAcoustic &&
       payload.mfccFrames?.length &&
       (settings.engine === 'hybrid' || settings.engine === 'acoustic_dtw')
     ) {
@@ -235,11 +238,13 @@ export class OfflineVoiceService {
       }
     }
 
-    // 2. Offline Whisper Multilingual ONNX matching (handles typed Arabic & English phrases + workspace names)
-    if (
+    // 2. Offline Whisper Multilingual ONNX matching (handles Wake Word "ورك سبيس + <phrase>" & direct speech)
+    const shouldUseWhisper =
       payload.pcm16k?.length &&
-      (settings.engine === 'hybrid' || settings.engine === 'whisper_offline')
-    ) {
+      (settings.engine === 'hybrid' ||
+        settings.engine === 'whisper_offline' ||
+        settings.mode === 'wake_word');
+    if (shouldUseWhisper && payload.pcm16k?.length) {
       if (!this.asrPipeline && this.isModelCached(settings.whisperModelId)) {
         await this.ensureWhisperModelLoaded(false);
       }
@@ -299,12 +304,25 @@ export class OfflineVoiceService {
                   score: textMatch.score,
                   method: 'whisper_offline',
                 };
+              } else if (
+                !textMatch.matched &&
+                bestMatch?.method === 'acoustic_dtw' &&
+                bestMatch.score < 0.72 &&
+                transcript.length >= 4
+              ) {
+                // Hybrid Anti-False-Positive Veto: Whisper clearly heard unrelated speech, reject marginal DTW match
+                bestMatch = null;
               }
             }
           }
         } catch (err) {
           this.logger.warn('Voice', 'Offline Whisper inference error', err);
         }
+      } else if (settings.mode === 'wake_word' && !payload.testOnly) {
+        this.lastTranscript =
+          this.db.getSettings().general.language === 'ar'
+            ? 'يتطلب وضع «ورك سبيس» تحميل نموذج Whisper المحلي (نقرة واحدة)'
+            : 'Wake Word mode requires the local offline Whisper model (1-click download)';
       }
     }
 

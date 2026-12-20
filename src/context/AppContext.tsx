@@ -4,9 +4,12 @@ import {
   AppSettings,
   AutomationRule,
   DEFAULT_SETTINGS,
+  EXTRA_SLOT_PRICE_SAR,
+  FREE_WORKSPACE_LIMIT,
   HealthIssue,
   LaunchItemResult,
   LaunchLog,
+  LicenseStatus,
   VoiceStatus,
   Workspace,
 } from '@shared/types';
@@ -103,7 +106,26 @@ interface AppContextValue {
   toasts: ToastMessage[];
   pushToast: (title: string, description?: string, tone?: ToastMessage['tone']) => void;
   dismissToast: (id: string) => void;
+
+  // Licensing & Extra Workspace Slots
+  licenseStatus: LicenseStatus;
+  upgradeModalOpen: boolean;
+  openUpgradeModal: () => void;
+  closeUpgradeModal: () => void;
+  redeemLicenseCode: (code: string) => Promise<{ ok: boolean; slots?: number; error?: string }>;
 }
+
+const DEFAULT_LICENSE_STATUS: LicenseStatus = {
+  freeLimit: FREE_WORKSPACE_LIMIT,
+  extraSlots: 0,
+  totalLimit: FREE_WORKSPACE_LIMIT,
+  usedWorkspaces: 0,
+  remainingSlots: FREE_WORKSPACE_LIMIT,
+  canCreateMore: true,
+  pricePerSlotSar: EXTRA_SLOT_PRICE_SAR,
+  discordPurchaseUrl: 'https://www.hatm.site/projects/workspacex#upgrade',
+  redeemedKeys: [],
+};
 
 const DEFAULT_VOICE_STATUS: VoiceStatus = {
   enabled: false,
@@ -139,6 +161,8 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
   const [voiceBars, setVoiceBars] = useState<number[]>(new Array(24).fill(0.08));
   const [voiceMicError, setVoiceMicError] = useState<string | null>(null);
   const capturerRef = useRef<LiveVoiceCapturer | null>(null);
+  const [licenseStatus, setLicenseStatus] = useState<LicenseStatus>(DEFAULT_LICENSE_STATUS);
+  const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [systemDark, setSystemDark] = useState<boolean>(() =>
@@ -200,13 +224,14 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
   const refreshAll = useCallback(async () => {
     if (!hasElectronBridge()) return;
     const api = getApi();
-    const [st, ws, auto, issues, sess, vStat] = await Promise.all([
+    const [st, ws, auto, issues, sess, vStat, lic] = await Promise.all([
       api.getSettings(),
       api.listWorkspaces(),
       api.listAutomations(),
       api.runHealthCheck(),
       api.getActiveSession(),
       api.getVoiceStatus(),
+      api.getLicenseStatus(),
     ]);
     setSettings(st);
     setWorkspaces(ws);
@@ -214,6 +239,7 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
     setHealthIssues(issues);
     setActiveSession(sess);
     setVoiceStatus(vStat);
+    setLicenseStatus(lic);
   }, []);
 
   // Initial load + IPC subscriptions
@@ -356,10 +382,37 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
     [isRtl, pushToast]
   );
 
-  const openWorkspaceEditor = useCallback((workspaceId?: string | null) => {
-    setEditingWorkspaceId(workspaceId ?? null);
-    setRoute('editor');
-  }, []);
+  const openUpgradeModal = useCallback(() => setUpgradeModalOpen(true), []);
+  const closeUpgradeModal = useCallback(() => setUpgradeModalOpen(false), []);
+
+  const redeemLicenseCode = useCallback(
+    async (code: string) => {
+      if (!hasElectronBridge()) return { ok: false, error: 'NO_BRIDGE' };
+      const res = await getApi().redeemLicenseCode(code);
+      setLicenseStatus(res.status);
+      if (res.ok) {
+        pushToast(
+          isRtl ? `تم فتح +${res.slots} مساحة إضافية!` : `Unlocked +${res.slots} extra workspace slot(s)!`,
+          isRtl ? `الحد المتاح الآن: ${res.status.totalLimit} مساحات عمل.` : `Total limit is now ${res.status.totalLimit} workspaces.`,
+          'success'
+        );
+      }
+      return { ok: res.ok, slots: res.slots, error: res.error };
+    },
+    [isRtl, pushToast]
+  );
+
+  const openWorkspaceEditor = useCallback(
+    (workspaceId?: string | null) => {
+      if (!workspaceId && !licenseStatus.canCreateMore) {
+        setUpgradeModalOpen(true);
+        return;
+      }
+      setEditingWorkspaceId(workspaceId ?? null);
+      setRoute('editor');
+    },
+    [licenseStatus.canCreateMore]
+  );
 
   const launchWorkspace = useCallback(
     async (workspaceId: string, source: LaunchLog['triggerSource'] = 'manual') => {
@@ -391,11 +444,26 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
 
   const saveWorkspace = useCallback(
     async (ws: Partial<Workspace> & { name: string }, summary?: string) => {
-      const saved = await getApi().saveWorkspace(ws, summary);
-      await refreshAll();
-      return saved;
+      try {
+        const saved = await getApi().saveWorkspace(ws, summary);
+        await refreshAll();
+        return saved;
+      } catch (err) {
+        const msg = (err as Error)?.message || String(err);
+        if (msg.includes('WORKSPACE_LIMIT_REACHED')) {
+          setUpgradeModalOpen(true);
+          pushToast(
+            isRtl ? 'وصلت للحد الأقصى للمساحات المتاحة' : 'Workspace limit reached',
+            isRtl
+              ? `النسخة المجانية تشمل ${licenseStatus.freeLimit} مساحات. يمكنك إضافة مساحة جديدة بـ 5 ريال.`
+              : `Free plan includes ${licenseStatus.freeLimit} workspaces. Unlock extra slots for 5 SAR each.`,
+            'warning'
+          );
+        }
+        throw err;
+      }
     },
-    [refreshAll]
+    [refreshAll, isRtl, pushToast, licenseStatus.freeLimit]
   );
 
   const deleteWorkspace = useCallback(
@@ -542,6 +610,11 @@ export function AppProvider({ children, windowMode }: { children: React.ReactNod
         toasts,
         pushToast,
         dismissToast,
+        licenseStatus,
+        upgradeModalOpen,
+        openUpgradeModal,
+        closeUpgradeModal,
+        redeemLicenseCode,
       }}
     >
       {children}

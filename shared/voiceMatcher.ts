@@ -32,6 +32,10 @@ export function normalizeVoiceText(input: string): string {
     [/(?<=^|\s)game time(?=$|\s)/g, 'قيم تايم'],
     [/(?<=^|\s)وورك سبيس(?=$|\s)/g, 'وركسبيس'],
     [/(?<=^|\s)ورك سبيس(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)ووركسبيس(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)وارك سبيس(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)work space(?=$|\s)/g, 'وركسبيس'],
+    [/(?<=^|\s)workspacex(?=$|\s)/g, 'وركسبيس'],
     [/(?<=^|\s)workspace(?=$|\s)/g, 'وركسبيس'],
     [/(?<=^|\s)شغل(?=$|\s)/g, 'افتح'],
     [/(?<=^|\s)ابدا(?=$|\s)/g, 'يلا'],
@@ -150,19 +154,32 @@ export function matchTranscriptToWorkspace(
   if (options.mode === 'wake_word') {
     const normWake = normalizeVoiceText(options.wakeWord);
     if (!normWake) return empty;
-    const wakeIdx = normalized.indexOf(normWake);
-    if (wakeIdx === -1) {
-      // Check fuzzy wake word on first few words
-      const words = normalized.split(' ');
-      const wakeWordsCount = normWake.split(' ').length;
-      const prefix = words.slice(0, wakeWordsCount).join(' ');
-      if (phraseSimilarity(prefix, normWake) < 0.72) {
-        return { ...empty, wakeWordMatched: false };
+    // Allow optional "يا" prefix before wake word (e.g. "يا ورك سبيس" matches "ورك سبيس")
+    const strippedWake = normWake.replace(/^يا\s+/, '').trim();
+    const wakeCandidates = strippedWake && strippedWake !== normWake ? [normWake, strippedWake] : [normWake];
+
+    let remainder: string | null = null;
+    for (const candidate of wakeCandidates) {
+      const wakeIdx = normalized.indexOf(candidate);
+      if (wakeIdx !== -1) {
+        remainder = normalized.slice(wakeIdx + candidate.length).trim();
+        break;
       }
-      normalized = words.slice(wakeWordsCount).join(' ').trim();
-    } else {
-      normalized = normalized.slice(wakeIdx + normWake.length).trim();
+      // Check fuzzy wake word on first few words (handles slight Whisper spelling slips like "وركسبس")
+      const words = normalized.split(' ');
+      const wakeWordsCount = candidate.split(' ').length;
+      const startOffset = words[0] === 'يا' && !candidate.startsWith('يا') ? 1 : 0;
+      const prefix = words.slice(startOffset, startOffset + wakeWordsCount).join(' ');
+      if (prefix && phraseSimilarity(prefix, candidate) >= 0.72) {
+        remainder = words.slice(startOffset + wakeWordsCount).join(' ').trim();
+        break;
+      }
     }
+
+    if (remainder === null) {
+      return { ...empty, wakeWordMatched: false };
+    }
+    normalized = remainder;
     if (!normalized) return { ...empty, wakeWordMatched: true };
   }
 

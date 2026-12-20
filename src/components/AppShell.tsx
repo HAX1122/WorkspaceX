@@ -30,6 +30,7 @@ import { WorkspaceXMark } from '@/lib/icons';
 import { getApi, hasElectronBridge } from '@/lib/ipc';
 import { CursorGlow } from './MotionPrimitives';
 import { ToastViewport } from './ui';
+import { UpgradeLicenseModal } from './UpgradeLicenseModal';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const {
@@ -47,6 +48,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     healthIssues,
     toasts,
     dismissToast,
+    licenseStatus,
+    openUpgradeModal,
   } = useApp();
 
   const navGroups: Array<{
@@ -297,9 +300,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          {/* Subtle Local Privacy Footer */}
-          <div className="pt-3 mt-3 border-t border-[var(--border-subtle)] px-2">
-            <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+          {/* Workspace Quota & Extra Slots Card */}
+          <div className="pt-3 mt-3 border-t border-[var(--border-subtle)] px-1 space-y-2.5">
+            <button
+              type="button"
+              onClick={openUpgradeModal}
+              className="w-full text-start p-2.5 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-default)] hover:border-[var(--border-strong)] transition-all cursor-pointer space-y-1.5"
+            >
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[var(--text-primary)]">
+                  {isRtl ? 'مساحات العمل' : 'Workspaces'}
+                </span>
+                <span className="font-mono-tech text-[var(--text-secondary)]">
+                  {licenseStatus.usedWorkspaces}/{licenseStatus.totalLimit}
+                </span>
+              </div>
+              <div className="h-1 rounded-full bg-[var(--bg-surface)] overflow-hidden">
+                <div
+                  style={{
+                    width: `${Math.min(100, Math.round((licenseStatus.usedWorkspaces / Math.max(1, licenseStatus.totalLimit)) * 100))}%`,
+                  }}
+                  className={clsx(
+                    'h-full transition-all',
+                    licenseStatus.canCreateMore ? 'bg-[var(--text-primary)]' : 'bg-[#F0B24A]'
+                  )}
+                />
+              </div>
+              <div className="text-[10px] text-[var(--text-muted)]">
+                {licenseStatus.canCreateMore
+                  ? isRtl
+                    ? '+ تفعيل كود مساحة إضافية'
+                    : '+ Redeem extra slot code'
+                  : isRtl
+                    ? 'وصلت للحد — زيادة مساحة (5 ر.س)'
+                    : 'Limit reached — +1 slot (5 SAR)'}
+              </div>
+            </button>
+
+            <div className="flex items-center gap-2 px-1 text-[11px] text-[var(--text-muted)]">
               <span className="w-2 h-2 rounded-full bg-[#3DD68C] shrink-0" />
               <span className="truncate">{t.app.offlineBadge}</span>
             </div>
@@ -328,6 +366,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
+      <UpgradeLicenseModal />
       <ToastViewport toasts={toasts} onDismiss={dismissToast} />
     </div>
   );

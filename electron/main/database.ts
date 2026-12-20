@@ -8,14 +8,19 @@ import {
   BackupEntry,
   DEFAULT_FOCUS_CONFIG,
   DEFAULT_SETTINGS,
+  EXTRA_SLOT_PRICE_SAR,
   FocusSession,
+  FREE_WORKSPACE_LIMIT,
   LaunchLog,
+  LicenseStatus,
+  RedeemedLicenseEntry,
   UsageInsights,
   VoicePhrase,
   Workspace,
   WorkspaceItem,
   WorkspaceVersion,
 } from '../../shared/types';
+import { DISCORD_PURCHASE_URL, verifyWorkspaceXLicenseCode } from './license';
 
 function deepMergeSettings(base: AppSettings, override: Partial<AppSettings>): AppSettings {
   return {
@@ -187,6 +192,14 @@ export class WorkspaceDatabase {
         completed INTEGER NOT NULL DEFAULT 0,
         started_at TEXT NOT NULL,
         ended_at TEXT
+      );
+
+      CREATE TABLE IF NOT EXISTS wx2_licenses (
+        key_id TEXT PRIMARY KEY,
+        code_preview TEXT NOT NULL,
+        slots INTEGER NOT NULL,
+        raw_code TEXT NOT NULL,
+        redeemed_at TEXT NOT NULL
       );
     `);
 
@@ -400,6 +413,15 @@ export class WorkspaceDatabase {
     const now = new Date().toISOString();
     const isUpdate = Boolean(input.id && this.getWorkspace(input.id));
     const existing = isUpdate && input.id ? this.getWorkspace(input.id) : null;
+
+    // Enforce free tier (2 workspaces) + redeemed extra slots ONLY on new workspace creation
+    if (!existing) {
+      const license = this.getLicenseStatus();
+      if (!license.canCreateMore) {
+        throw new Error('WORKSPACE_LIMIT_REACHED');
+      }
+    }
+
     const id = existing ? existing.id : input.id || crypto.randomUUID();
 
     // Save previous snapshot into Workspace History before overwriting
@@ -890,6 +912,84 @@ export class WorkspaceDatabase {
       DELETE FROM wx2_workspaces;
       DELETE FROM wx2_settings;
     `);
+  }
+
+  getLicenseStatus(publicKeyOverride?: string): LicenseStatus {
+    const countRow = this.db.prepare('SELECT COUNT(*) as c FROM wx2_workspaces').get() as { c?: number } | undefined;
+    const usedWorkspaces = Number(countRow?.c ?? 0);
+
+    const rows = this.db
+      .prepare('SELECT key_id, code_preview, slots, raw_code, redeemed_at FROM wx2_licenses ORDER BY redeemed_at DESC')
+      .all() as Array<Record<string, unknown>>;
+
+    let extraSlots = 0;
+    const redeemedKeys: RedeemedLicenseEntry[] = [];
+    for (const r of rows) {
+      const verified = verifyWorkspaceXLicenseCode(String(r.raw_code || ''), publicKeyOverride);
+      if (verified.valid && verified.slots && verified.keyId === String(r.key_id)) {
+        extraSlots += verified.slots;
+        redeemedKeys.push({
+          keyId: verified.keyId,
+          codePreview: verified.codePreview || String(r.code_preview),
+          slots: verified.slots,
+          redeemedAt: String(r.redeemed_at),
+        });
+      }
+    }
+
+    const totalLimit = FREE_WORKSPACE_LIMIT + extraSlots;
+    const remainingSlots = Math.max(0, totalLimit - usedWorkspaces);
+
+    return {
+      freeLimit: FREE_WORKSPACE_LIMIT,
+      extraSlots,
+      totalLimit,
+      usedWorkspaces,
+      remainingSlots,
+      canCreateMore: usedWorkspaces < totalLimit,
+      pricePerSlotSar: EXTRA_SLOT_PRICE_SAR,
+      discordPurchaseUrl: DISCORD_PURCHASE_URL,
+      redeemedKeys,
+    };
+  }
+
+  redeemLicenseCode(
+    rawCode: string,
+    publicKeyOverride?: string
+  ): { ok: boolean; slots?: number; status: LicenseStatus; error?: string } {
+    const verified = verifyWorkspaceXLicenseCode(rawCode, publicKeyOverride);
+    if (!verified.valid || !verified.keyId || !verified.slots || !verified.normalizedCode) {
+      return {
+        ok: false,
+        status: this.getLicenseStatus(publicKeyOverride),
+        error: verified.error || 'INVALID_CODE',
+      };
+    }
+
+    const already = this.db
+      .prepare('SELECT key_id FROM wx2_licenses WHERE key_id = ?')
+      .get(verified.keyId) as { key_id?: string } | undefined;
+    if (already?.key_id) {
+      return {
+        ok: false,
+        status: this.getLicenseStatus(publicKeyOverride),
+        error: 'ALREADY_REDEEMED',
+      };
+    }
+
+    const now = new Date().toISOString();
+    this.db
+      .prepare(
+        `INSERT INTO wx2_licenses (key_id, code_preview, slots, raw_code, redeemed_at)
+         VALUES (?, ?, ?, ?, ?)`
+      )
+      .run(verified.keyId, verified.codePreview || '', verified.slots, verified.normalizedCode, now);
+
+    return {
+      ok: true,
+      slots: verified.slots,
+      status: this.getLicenseStatus(publicKeyOverride),
+    };
   }
 
   close(): void {

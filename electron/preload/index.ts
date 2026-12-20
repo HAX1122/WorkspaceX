@@ -10,6 +10,7 @@ import type {
   InstalledApp,
   LaunchItemResult,
   LaunchLog,
+  LicenseStatus,
   MonitorInfo,
   TriggerSource,
   UpdateCheckResult,
@@ -116,6 +117,9 @@ const api = {
     ipcRenderer.invoke('diagnostics:generate', userNote),
   saveDiagnosticReport: (userNote?: string): Promise<{ ok: boolean; filePath?: string }> =>
     ipcRenderer.invoke('diagnostics:save', userNote),
+  getLicenseStatus: (): Promise<LicenseStatus> => ipcRenderer.invoke('license:status'),
+  redeemLicenseCode: (code: string): Promise<{ ok: boolean; slots?: number; status: LicenseStatus; error?: string }> =>
+    ipcRenderer.invoke('license:redeem', code),
   quitApp: (): Promise<void> => ipcRenderer.invoke('app:quit'),
 
   // Event Subscriptions (returns unsubscribe fn)
